@@ -101,16 +101,17 @@ const unbind = player.on('play', () => console.log('Playing'));
         ]
     },
     "project-poster-maker": {
-        title: "Poster Maker — Album Poster Studio",
-        description: "A professional, privacy-first web studio for designing iconic album art posters with 4 modernist layout archetypes, color quantization, and 300 DPI print-ready export.",
+        title: "Pressroom (Poster Maker) — Music Print Studio",
+        description: "A privacy-first web studio for turning albums into print-ready posters with instant album import, automatic color palettes, and 300 DPI export.",
         badges: [
             { text: "Next.js 16 (App Router)", class: "bg-dark" },
             { text: "React 19", class: "bg-primary" },
             { text: "TypeScript 5", class: "bg-info text-dark" },
             { text: "Fabric.js 7.1", class: "bg-warning text-dark" },
             { text: "Tailwind CSS v4", class: "bg-cyan text-dark" },
+            { text: "Framer Motion 12", class: "bg-magenta" },
             { text: "Zustand 5", class: "bg-success" },
-            { text: "300 DPI Print Export", class: "bg-danger" },
+            { text: "300 DPI + SVG Export", class: "bg-danger" },
             { text: "100% In-Browser Privacy", class: "bg-secondary" }
         ],
         links: [
@@ -120,46 +121,44 @@ const unbind = player.on('play', () => console.log('Playing'));
         heroImage: "assets/poster-maker-preview.png",
         heroIcon: null, // If no image, use icon
         overview: {
-            title: "Iconic Album Art Poster Studio",
+            title: "Pressroom — Music Print Studio",
             content: `
-                <p class="mb-4">
-                    <strong>Poster Maker</strong> is a specialized, privacy-first web application engineered for creating
-                    professional, print-ready album art posters directly in the browser. Designed for musicians, visual artists,
-                    and audiophiles, it replaces complex graphic design suites with an intuitive, modernist studio workflow—featuring
-                    <strong>zero accounts, zero cookies/tracking, and zero watermarks</strong>.
+                <p class="mb-3">
+                    <strong>Pressroom (Poster Maker)</strong> lets you turn any album into a print-ready poster right in your browser—with
+                    <strong>no accounts, no tracking, and no watermarks</strong>.
                 </p>
-                <p class="mb-4">
-                    The studio provides <strong>4 iconic layout archetypes</strong>: Swiss Palette Grid, Brutalist Inset Rule,
-                    Cinematic Split (with baked alpha edge blending), and Modern Studio. With a built-in <strong>smart tracklist auto-parser</strong>,
-                    users can paste raw tracklists directly from Spotify, Apple Music, Bandcamp, or Wikipedia to generate balanced multi-column typography.
-                    Artwork undergoes real-time client-side <strong>5-color palette quantization</strong> via ColorThief to produce movable color swatches.
+                <p class="mb-3">
+                    Search for an album using the built-in <strong>Apple Music / iTunes</strong> lookup, or upload your own cover art and paste
+                    a tracklist from Spotify, Bandcamp, or Wikipedia. Pressroom automatically pulls the <strong>5 main colors</strong> from the
+                    artwork, formats the tracklist into clean columns, and lets you switch between <strong>5 poster styles</strong>—or drag,
+                    resize, and remove individual elements directly on the canvas with full undo/redo.
                 </p>
-                <p>
-                    Built with <strong>Next.js 16 (Turbopack)</strong>, <strong>React 19</strong>, and <strong>Fabric.js 7.1</strong>, the studio supports
-                    high-precision canvas manipulation, full undo/redo state history via Zustand, and export to <strong>300 DPI ISO A-Series (A4/A3/A2)
-                    and US Retail frames (12x12\", 18x24\", 24x36\")</strong> in PNG, JPG, or Vector PDF formats.
+                <p class="mb-0">
+                    Everything runs locally in your browser using <strong>Next.js 16</strong>, <strong>React 19</strong>, and
+                    <strong>Fabric.js 7.1</strong>. When you're ready to print, export high-resolution <strong>300 DPI</strong> files in
+                    <strong>PNG, JPG, PDF, or SVG</strong> sized for A4/A3/A2 paper or standard frames (12×12", 18×24", 24×36").
                 </p>
             `
         },
         sections: [
             {
                 type: "highlight-box",
-                title: "Creative Manifesto: Zero Server Uploads & Print Integrity",
+                title: "Privacy & Print Quality",
                 icon: "fas fa-print text-magenta",
-                content: `"Every canvas calculation, median-cut color quantization, and 300 DPI vector PDF generation happens strictly client-side in browser memory. Artists maintain total privacy over unreleased artwork while achieving exact millimeter print tolerances with toggleable bleed margins and safe-zone guides."`
+                content: `"All image processing, color extraction, and 300 DPI PDF/SVG export happen locally in your browser—nothing is uploaded to a server. Your unreleased cover art stays private, and optional bleed and safe-zone guides help ensure clean prints."`
             },
             {
                 type: "features-grid",
                 title: "Studio Capabilities & Modernist Tools",
                 items: [
-                    { icon: "fas fa-th-large text-primary", title: "4 Layout Archetypes", desc: "Swiss Palette Grid, Brutalist Inset Rule, Cinematic Split with alpha fade, and Modern Studio with QR streaming badge." },
-                    { icon: "fas fa-palette text-warning", title: "5-Color Palette Extraction", desc: "Median-cut color quantization extracts 5 dominant swatches; movable swatch groups support square, rounded, or circle shapes." },
-                    { icon: "fas fa-list-ol text-cyan", title: "Bulk Tracklist Auto-Parser", desc: "Paste raw text from streaming services; auto-detects timestamps and numbers to format balanced two-column typography." },
-                    { icon: "fas fa-file-pdf text-danger", title: "300 DPI Print Export", desc: "True print-resolution export to Vector PDF, PNG, or JPG for ISO A4/A3/A2 and US 12x12\", 18x24\", and 24x36\" frames." },
-                    { icon: "fas fa-crop-alt text-info", title: "Print Proofing Guides", desc: "Toggleable 3mm bleed margin boundaries and 10mm safe-zone overlays ensure flawless guillotine cutting." },
-                    { icon: "fas fa-link text-success", title: "Deep-Link Launching", desc: "URL parameter engine pre-loads templates, artist names, and album titles directly into the studio editor." },
-                    { icon: "fas fa-adjust text-magenta", title: "Darkroom & Gallery Light", desc: "Deep carbon studio (#121214) or warm archival linen finish (#f9f8f5) with FOUT-proof synchronous theme initialization." },
-                    { icon: "fas fa-user-shield text-acid", title: "100% Private & In-Browser", desc: "Zero server uploads, zero analytics cookies, and local persistence with full undo/redo canvas history." }
+                    { icon: "fas fa-th-large text-primary", title: "5 Layout Archetypes", desc: "Archival Linen Atelier, Swiss Palette Grid, Brutalist Inset Rule, Cinematic Split, and Modern Studio." },
+                    { icon: "fas fa-compact-disc text-warning", title: "Instant Album Import", desc: "Search Apple Music / iTunes catalog to auto-fill high-res cover art, tracklist durations, and QR streaming links." },
+                    { icon: "fas fa-palette text-cyan", title: "5-Color Palette Extraction", desc: "Median-cut color quantization extracts 5 dominant swatches; movable groups support square, rounded, or circle shapes." },
+                    { icon: "fas fa-vector-square text-magenta", title: "Direct Canvas & Smart Snap", desc: "Drag and scale cover art, typography, QR codes, Runout Matrix stamp, and Parental Advisory badge with amber snap guides." },
+                    { icon: "fas fa-eraser text-info", title: "Removable Layers & Reset", desc: "Delete any canvas element with Delete/Backspace or the floating bar; restore anytime with Undo (Ctrl+Z) or Restore All." },
+                    { icon: "fas fa-file-pdf text-danger", title: "300 DPI + Vector SVG", desc: "Print-resolution export to PNG, JPG, Vector PDF, or SVG for ISO A4/A3/A2 and US 12x12\", 18x24\", and 24x36\" frames." },
+                    { icon: "fas fa-bolt text-acid", title: "HyperFrames Motion Craft", desc: "Choreographed landing interactions with ambient glow bloom, 3D split-tilt cards, and tactile press-release springs." },
+                    { icon: "fas fa-adjust text-success", title: "Darkroom & Gallery Light", desc: "Deep carbon studio (#121214) or warm archival linen finish (#f9f8f5) with FOUT-proof synchronous theme initialization." }
                 ]
             },
             {
@@ -167,10 +166,11 @@ const unbind = player.on('play', () => console.log('Playing'));
                 left: {
                     title: "Studio Architectural Stack",
                     content: [
-                        { icon: "fab fa-react text-primary", title: "React 19 & Next.js 16", desc: "App Router architecture powered by Turbopack compilation" },
-                        { icon: "fas fa-paint-brush text-warning", title: "Fabric.js 7.1 Engine", desc: "Interactive HTML5 canvas with non-destructive alpha edge blending" },
+                        { icon: "fab fa-react text-primary", title: "React 19.2 & Next.js 16.1", desc: "App Router architecture powered by Turbopack compilation" },
+                        { icon: "fas fa-paint-brush text-warning", title: "Fabric.js 7.1 Engine", desc: "Interactive HTML5 canvas with amber smart-snap guides and alpha edge blending" },
+                        { icon: "fas fa-film text-magenta", title: "Framer Motion 12.23", desc: "HyperFrames motion craft with 3D split-tilt cards and spring physics" },
                         { icon: "fas fa-database text-success", title: "Zustand 5 Store", desc: "Persistent local state management with comprehensive undo/redo history" },
-                        { icon: "fas fa-file-export text-danger", title: "jsPDF 3.0 & Canvas API", desc: "High-resolution vector PDF generation with custom DPI scaling" }
+                        { icon: "fas fa-file-export text-danger", title: "jsPDF 3.0 & Vector SVG", desc: "300 DPI print-ready PDF, PNG, JPG, and scalable SVG export engines" }
                     ]
                 },
                 right: {

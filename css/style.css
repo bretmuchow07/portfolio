@@ -107,6 +107,11 @@ body.light-mode .bg-light {
   box-shadow: 4px 4px 0 var(--magenta) !important;
 }
 
+/* Project Overview full-width readability */
+#project-overview-content p {
+  max-width: 100%;
+}
+
 /* Badges */
 .badge {
   border-radius: 0 !important;
