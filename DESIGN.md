@@ -1,156 +1,108 @@
-# Portfolio — Design System & Architecture Document (v2.2)
+# Portfolio — Design System & Architecture Document (v2.3)
 
-This document defines the visual identity and structural tokens for the portfolio. It synthesizes a pop art and Y2K aesthetic with 90s tactical anime UI and classic web elements, grounded by modern responsive mechanics and high-contrast accessibility.
-
----
-
-## 1. Design Philosophy & Hybrid Identity
-
-* Comic panels meet tactical anime HUDs: Content sits inside hard-outlined structural blocks (2–3px solid borders) enhanced with subtle 45-degree chamfered geometry. Layouts feel constructed and engineered rather than passively placed.
-* Halftone, dither, and scanlines: Halftone Ben-Day dots and Bayer dithering serve as selective textures rather than full-bleed clutter. Scanlines are applied as subtle overlays on media surfaces, preserving legible typography.
-* Monospaced system telemetry: Small diagnostic annotations (indices, system status, build notes) reference late-90s digital workflows and tactical anime computer terminals without overwhelming the primary narrative.
-* Restrained high-chroma shouting: Acid-yellow remains reserved for single-instance signals (live status indicator, active route beacon). Chrome sheen overlays and high-contrast cyan/magenta provide tactile depth.
-* Tactile, low-latency motion: Layout shifts, button presses, and hover states mimic mechanical switches and physical surfaces. Fluid modern CSS container queries keep the entire experience responsive across modern screens.
+This document defines the visual identity, design tokens, components, and motion rules for the portfolio (`bretmuchoni.dev`). It pairs a pop-art / 90s tactical UI aesthetic with restrained neutral surfaces, legible typography, and high-contrast accessibility.
 
 ---
 
-## 2. Color Palette & Design Tokens
+## 1. Design Philosophy
+
+* **Restrained high-contrast surfaces:** Content sits inside crisp `2px` bordered `.window-card` panels with neutral offset shadows (`4px 4px 0`). High-chroma `--magenta` is reserved for primary actions, hero/brand accents, and hover states rather than competing across every card and tag.
+* **Selective textures:** Subtle halftone Ben-Day dots (`18px 18px`) anchor the canvas background, and light CRT scanlines overlay `.preview-frame` containers at rest, clearing smoothly on hover.
+* **Plain, grounded copy:** Navigation, headings, card titles, and footer links use direct, sentence-case language without sci-fi/military jargon, numbered nav prefixes, or footer badge clutter.
+* **Tactile, user-responsive motion:** Route transitions use the mechanical shutter curtain, headings decrypt cleanly on load, and buttons give immediate press-release feedback while respecting `prefers-reduced-motion`.
+
+---
+
+## 2. Color Palette & Design Tokens (`css/tokens.css`)
 
 ### 2.1 Core Palette
 | Token | Hex Value | Role / Usage |
 | :--- | :--- | :--- |
-| `--ink` | `#0d0d12` | Base canvas background (near-black, deep void) |
-| `--paper` | `#f4f2e8` | Base text, off-white panel fill, light-mode background |
-| `--magenta` | `#ff2e88` | Primary accent — active outlines, section banners, hero titles |
-| `--cyan` | `#00e5ff` | Secondary accent — terminal chrome, links, focus rings |
-| `--acid-yellow` | `#f5ff00` | Telemetry shout color — live beacon dot, build badges |
-| `--panel-black` | `#111114` | Comic border color on dark surfaces |
+| `--ink` | `#0d0d12` | Base dark canvas background |
+| `--paper` | `#f4f2e8` | Base light canvas background & dark-mode primary text |
+| `--magenta` | `#ff2e88` | Primary accent — hero display, primary CTAs, hover shadows |
+| `--magenta-hover` | `#e02377` | Primary CTA hover fill (light mode) |
+| `--cyan` | `#00e5ff` | Secondary accent — dark-mode links, focus rings, footer button shadows |
+| `--acid-yellow` | `#f5ff00` | Single-instance signal — live `.beacon-dot`, portrait/collab corner tags |
+| `--panel-black` | `#111114` | Window titlebars, footer background, light-mode borders |
 | `--panel-surface` | `#16161c` | Dark panel background |
-| `--panel-white` | `#ffffff` | Comic border color on light surfaces |
-| `--muted-label` | `#6b6b7a` | System metadata and telemetry tags |
+| `--panel-white` | `#ffffff` | Light panel background |
 
-### 2.2 Textures & Gradient Tokens
-| Gradient Name | CSS Definition | Purpose |
-| :--- | :--- | :--- |
-| `--chrome-sheen` | `linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 35%, transparent 60%)` | Y2K glossy gel button surface |
-| `--scanline-overlay` | `repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 2px)` | Subtle monitor screen scanlines on media/code frames |
-| `--dither-mask` | `radial-gradient(circle, var(--panel-black) 25%, transparent 26%)` repeated at `6px 6px` | Boundary blending and vintage compressed feel |
-
-### 2.3 Dark Mode vs. Light Mode Tokens
-| Property | Dark Mode (Default) | Light Mode |
+### 2.2 Dark Mode vs. Light Mode Tokens
+| Property | Dark Mode | Light Mode (Default) |
 | :--- | :--- | :--- |
 | Canvas Background | `#0d0d12` | `#f4f2e8` |
 | Panel Background | `#16161c` | `#ffffff` |
 | Panel Border | `2px solid #f4f2e8` | `2px solid #111114` |
 | Primary Text | `#f4f2e8` | `#111114` |
-| Secondary Text | `#a2a2b0` | `#585863` |
-| Hard Offset Shadow | `4px 4px 0 #ff2e88` | `4px 4px 0 #111114` |
-| Halftone Dot Tone | `rgba(244,242,232,0.08)` | `rgba(17,17,20,0.06)` |
+| Secondary Text | `#b4b4c2` | `#42424d` |
+| Muted Text | `#8a8a99` | `#5c5c69` |
+| Accent Link Text | `#00e5ff` | `#006677` |
+| Card Offset Shadow | `4px 4px 0 rgba(244, 242, 232, 0.22)` | `4px 4px 0 #111114` |
+| Halftone Dot Tone | `rgba(244, 242, 232, 0.08)` | `rgba(17, 17, 20, 0.06)` |
 
 ---
 
-## 3. Typography
+## 3. Typography (`css/base.css`)
 
-* Display Face: Bungee or Monoton. Reserved strictly for large hero statements and section titles.
-* Body / UI Face: Space Grotesk (weights: 400, 500, 700). Handles primary narrative, case studies, and responsive UI elements.
-* Telemetry & Code Face: JetBrains Mono. Powers technical tags, code blocks, terminal logs, and system labels.
-* Micro-Display Accent: Silkscreen (or 8-bit bitmap style equivalent). Used strictly for compact version chips, section numbering (e.g., `SEC_01 // 04`), and tiny 90s-era badge stamps.
-
-### Scale Hierarchy
-* Hero Headline: Bungee, `clamp(2.5rem, 5.5vw, 4.5rem)`, solid `--magenta` fill with a `2px` offset `--cyan` comic print shadow.
-* Telemetry Headers: JetBrains Mono, `0.75rem`, uppercase, tracking `0.15em`, color `--muted-label`.
-* Section Titles: Bungee, `clamp(1.75rem, 3vw, 2.25rem)`, solid `--paper` or `--magenta`.
-* Body Paragraphs: Space Grotesk, `1rem`, line-height `1.6`, maximum line length `68ch`.
-* Code / Badges: JetBrains Mono, `0.85rem`, crisp borders with uppercase lettering.
+* **Display Face:** `Bungee` (weight `400`). Used for `.hero-headline` (solid `--magenta` with `3px 3px 0 var(--cyan)` shadow in dark mode; `#111114` with `3px 3px 0 var(--magenta)` in light mode) and `.section-title`.
+* **Body / UI Face:** `Instrument Sans` (weights `400`, `500`, `600`). Used for body copy, card descriptions, and form inputs (`max-width: 64ch`, `line-height: 1.6`).
+* **Code / Tags / Meta Face:** `JetBrains Mono` (weights `400`, `500`, `tabular-nums`). Used for navigation links, buttons, `.sticker-badge` tags, code blocks, and timestamps.
 
 ---
 
-## 4. UI Components & Layout Patterns
+## 4. UI Components & Layout Patterns (`css/components.css`)
 
-### 4.1 HUD Header & Window Framing
-* Layout: Fixed header anchored with a `3px solid var(--paper)` lower edge.
-* Title Strip: Includes an operating-system style status label: `SYS.CORE // v2.2 [ONLINE]` alongside traditional navigation links.
-* Active State Indicator: A small rotated sticker tag anchored adjacent to the current page link.
-
-### 4.2 Chamfered Panel Architecture
-* Geometry: Key panels (featured projects, terminal blocks) use angular corners:
-  ```css
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  ```
-
-- Border Emulation: Implemented using pseudo-elements to maintain the 2px hard outline along the angled boundary.
-
-### 4.3 Technical Annotation & Sticker Badges
-
-- Alternating Tilts: Tech tags utilize consistent, subtle rotations (`-1.5deg` and `+1.5deg`) rather than erratic angles to keep the visual line organized.
-
-- Hover Motion: Straightens to `0deg` on hover with a `150ms ease-out` transition.
-
-- Web 1.0 Stamp Badges: Footer and about areas feature micro-stamps (`88x31` pixel-ratio inspired) declaring system properties (e.g., `PURE_CSS // NO_BLOAT`).
-
-### 4.4 Project Cards & UI Previews
-
-- Window Frame Header: Cards feature a mini-window bar with 3 hard-edged action dots and a title string.
-
-- Preview Clarity: Interface screenshots remain crisp and unfiltered by default to properly showcase software engineering and UI execution.
-
-- Scanline Overlay: A gentle scanline filter (`--scanline-overlay`) covers the media container, clearing smoothly when hovered to reveal raw screenshots.
-
-- Tactile Press: Offset hard shadows collapse to `0,0` with a matching `2px, 2px` element translation on click.
-
-### 4.5 Tactical Ticker Banner
-
-- Structure: Solid `--panel-black` background flanked by top and bottom diagonal caution striping (`repeating-linear-gradient(45deg, ...)`).
-
-- Content: Monospaced marquee displaying active system logs, primary technical proficiencies, and repository deployment metrics.
+* **HUD Navbar (`.hud-navbar`):** Fixed `60px` header with the `.hud-brand-mark` (`B` tile), plain links (`Home`, `Projects`, `About`, `Contact`, `Blog`), and `.hud-theme-toggle` (`Light` / `Dark`).
+* **Window Frame Cards (`.window-card`):** `2px` bordered panels with a dark `.window-header`, 3 square action dots (`.action-dot-close`, `.action-dot-min`, `.action-dot-max`), and neutral offset shadows (`6px 6px 0 var(--magenta)` on interactive hover).
+* **Chamfered Callout Panels (`.chamfer-panel-wrap` / `.chamfer-panel`):** `12px–14px` 45-degree clipped top-right corner reserved for case-study highlight callouts.
+* **Scanline Preview Frames (`.preview-frame`):** Media containers with a subtle `3px` repeating scanline overlay (`::after`) that fades to `opacity: 0` on hover.
+* **Sticker Badges (`.sticker-badge`):** Neutral ink/paper `JetBrains Mono` tags with alternating `±1.5deg` rotation that straighten to `0deg` on hover.
+* **Portrait Frame (`.profile-tactical-frame`):** `3px` bordered frame with `8px 8px 0` offset shadow and `.frame-corner-tag` labels (`Bret Muchoni`, `Harare, ZW`), paired with `.status-pill` and `.beacon-dot`.
+* **Collaboration Panel (`.tactical-collab-panel`):** `3px` bordered CTA block with a `Collaboration` top tab (`::before`).
+* **Tactile Buttons (`.btn-tactical`):** Square-edged `44px` (`36px` `.btn-tactical-sm`) solid-fill buttons with hard offset shadows and mechanical press translation (`2px, 2px`).
+* **Dark Terminal Footer (`.hud-footer`):** Permanently dark (`#111114`) footer with `44px` `.footer-social-btn` links (`GitHub`, `LinkedIn`, `Email`, `X`), plain page links, and clean copyright.
 
 ---
 
-## 5. Motion Catalog & Interaction Rules (HyperFrames Patterns)
+## 5. Motion Catalog (`css/animations.css`, `js/script.js`)
 
-| **Trigger**       | **Name**                 | **Duration**     | **Implementation Behavior**                                              |
-| ----------------- | ------------------------ | ---------------- | ------------------------------------------------------------------------ |
-| Page Load / Route | `tactical-shutter`       | `160ms linear`   | Dual-blade scanline shutter clamps shut (60ms), swaps DOM, decompresses.  |
-| Page Load / Route | `hacker-flip-3d`         | `320ms power3`   | Telemetry headers flip down from 90° rotating through deterministic glyphs.|
-| Page Load / Route | `tactical-slam`          | `220ms ease-out` | Panels scale from 1.025 to 1.0 with a crisp hard stop; zero layout shift.|
-| Continuous        | `gradient-sweep`         | `4s linear`      | High-chroma gradient sweeps smoothly through Bungee hero letterforms.    |
-| Mousemove         | `split-tilt-cards`       | Real-time        | Interactive 3D perspective tilt clamped to ±3.5deg with Z-space depth.   |
-| Hover             | `chromatic-slice`        | `180ms steps(2)` | 2-frame RGB channel offset (cyan/magenta split) on brand mark & alerts.  |
-| Hover             | `sticker-align`          | `150ms ease-out` | Tilted badges rotate to `0deg`.                                          |
-| Hover             | `scanline-clear`         | `200ms linear`   | Media scanline layer drops opacity from 1.0 to 0.0.                      |
-| Active / Click    | `press-release-spring`   | `240ms spring`   | Instant dip into shadow followed by elastic `back.out(2)` recoil bounce. |
-| Continuous        | `beacon-pulse`           | `2s infinite`    | Singular acid-yellow pulse dot next to availability status.              |
+| Trigger | Name | Duration | Behavior |
+| :--- | :--- | :--- | :--- |
+| Route change | `tactical-shutter` | `80ms + 70ms` | Dual-blade shutter closes (`SECTOR_SYNC // TRANSMITTING...`), swaps DOM, opens into `tactical-slam-in` (`220ms`). |
+| Page load / Route | `hacker-flip-3d` | `240–360ms` | `.hero-headline`, `.section-title`, and `.window-title` flip in through deterministic glyph slots. |
+| Click | `press-release-spring` | `240ms` | `.btn-spring-recoil` mechanical dip and recoil on `.btn-tactical`, `.hud-theme-toggle`, and `.footer-social-btn`. |
+| Hover (brand) | `chromatic-slice` | `180ms steps(2)` | RGB-split slice effect on `.hud-brand-mark:hover`. |
+| Hover (media) | `scanline-clear` | `200ms linear` | `.preview-frame::after` scanline overlay fades to `opacity: 0`. |
+
+All animations and transitions are disabled when `prefers-reduced-motion: reduce` is active.
+
+---
 
 ## 6. Directory Structure
 
 ```text
 portfolio/
-├── index.html                 # App container and core semantic shell
-├── DESIGN.md                  # This specification document
-│
-├── assets/
-│   ├── icons/                 # Flat SVG comic/pixel marks
-│   ├── images/                # Screenshots, project media, portrait
-│   └── fonts/                 # Local fallbacks for display and mono fonts
-│
+├── index.html                    # App shell, shutter overlay, and dark footer
+├── DESIGN.md                     # This specification document
+├── components/
+│   └── navbar.html               # Fixed HUD navigation bar
+├── pages/
+│   ├── home.html                 # Hero, capabilities, featured projects, collaboration CTA
+│   ├── projects.html             # Project catalog grid
+│   ├── about.html                # Profile, experience, tools, and education
+│   ├── contact.html              # Contact details and message form
+│   └── project-template.html     # Dynamic case-study template
 ├── css/
-│   ├── tokens.css             # Colors, palettes, shadows, font imports
-│   ├── base.css               # Typography scale, reset, body styling
-│   ├── components.css         # Chamfered panels, sticker badges, window headers
-│   └── animations.css         # Keyframes for slam, marquee, and beacon
-│
-└── js/
-    ├── router.js              # Lightweight client-side page loader
-    ├── theme.js               # Dark/light theme toggle and state persistence
-    └── main.js                # Ticker controls and card interactions
+│   ├── tokens.css                # Palette, typography, shadows, theme variables
+│   ├── base.css                  # Halftone canvas, typography scale, code blocks
+│   ├── components.css            # Navbar, window cards, chamfer panels, buttons, footer
+│   ├── animations.css            # Shutter, hacker flip, spring recoil, chromatic slice
+│   └── style.css                 # Main stylesheet entry and Bootstrap overrides
+├── js/
+│   ├── script.js                 # SPA router, theme toggle, HyperFramesTacticalMotion
+│   ├── projects-data.js          # Project case-study data
+│   ├── testimonials-data.js      # Collaborator testimonials array
+│   └── contact.js                # Contact form validation and submission
+└── assets/                       # Portrait, project previews, Win95 cursors, CV PDF
 ```
-
-## 7. Accessibility & Performance Guardrails
-
-- Contrast Enforcement: High-chroma acid-yellow is restricted to status dots and isolated diagnostic counters. All primary informational text passes WCAG AAA contrast ratios against the dark canvas.
-
-- Motion Preferences: `prefers-reduced-motion: reduce` completely bypasses `panel-slam` and the marquee loop, replacing them with instant layout loads and scrollable horizontal rows.
-
-- Visual Clarity Guarantee: Interactive project screenshots never employ destructive halftone masking over core software UI demonstrations.
-
-- Semantic Fallbacks: Chamfered layouts retain standard fallback rectangular boxes for older browsers lacking polygon clip-path support.

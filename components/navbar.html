@@ -1,8 +1,7 @@
-<!-- components/navbar.html — Tactical Anime HUD Header (v2.2) -->
+<!-- components/navbar.html -->
 <nav class="navbar navbar-expand-lg hud-navbar py-2" id="main-hud-nav">
-  <div class="container-fluid px-lg-4">
-    <!-- Brand Mark & OS Title -->
-    <a class="navbar-brand d-flex align-items-center me-3" href="#home">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center me-3 text-decoration-none" href="#home">
       <div class="hud-brand-container">
         <div class="hud-brand-mark">
           <span>B</span>
@@ -13,45 +12,35 @@
       </div>
     </a>
 
-    <!-- Mobile Menu Toggle Button -->
-    <button class="navbar-toggler border-2 rounded-0 text-white" type="button" data-bs-toggle="collapse"
+    <button class="navbar-toggler border rounded-2 px-2 py-1" type="button" data-bs-toggle="collapse"
       data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
-      style="border-color: var(--panel-border-color); background: var(--panel-black);">
-      <i class="fas fa-bars" style="color: var(--cyan);"></i>
+      style="border-color: var(--border-strong); color: var(--text-primary); background: var(--surface-1);">
+      <i class="fas fa-bars"></i>
     </button>
 
-    <!-- Navigation Menu Items -->
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
       <ul class="navbar-nav align-items-lg-center gap-1 my-2 my-lg-0">
         <li class="nav-item">
-          <a class="nav-link hud-nav-link active" data-page="home" href="#home">
-            <span class="font-mono text-muted-tactical me-1">01.</span>Home
-          </a>
+          <a class="nav-link hud-nav-link active" data-page="home" href="#home">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link hud-nav-link" data-page="projects" href="#projects">
-            <span class="font-mono text-muted-tactical me-1">02.</span>Projects
-          </a>
+          <a class="nav-link hud-nav-link" data-page="projects" href="#projects">Projects</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link hud-nav-link" data-page="about" href="#about">
-            <span class="font-mono text-muted-tactical me-1">03.</span>About
-          </a>
+          <a class="nav-link hud-nav-link" data-page="about" href="#about">About</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link hud-nav-link" data-page="contact" href="#contact">
-            <span class="font-mono text-muted-tactical me-1">04.</span>Contact
-          </a>
+          <a class="nav-link hud-nav-link" data-page="contact" href="#contact">Contact</a>
         </li>
         <li class="nav-item">
           <a class="nav-link hud-nav-link" href="https://blog.bretmuchoni.dev" target="_blank" rel="noopener noreferrer">
-            <span class="font-mono text-muted-tactical me-1">05.</span>Blog <i class="fas fa-external-link-alt ms-1" style="font-size: 0.7rem; color: var(--cyan);"></i>
+            Blog <i class="fas fa-external-link-alt" style="font-size: 11px;"></i>
           </a>
         </li>
         <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-          <button class="hud-theme-toggle" id="theme-toggle" aria-label="Toggle Dark / Light Mode" title="Toggle Theme">
-            <i class="fas fa-moon text-info" id="theme-icon"></i>
-            <span class="font-pixel" style="font-size: 0.75rem;" id="theme-text">DARK</span>
+          <button class="hud-theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+            <i class="fas fa-moon" id="theme-icon"></i>
+            <span id="theme-text">Dark</span>
           </button>
         </li>
       </ul>

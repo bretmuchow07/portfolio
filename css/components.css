@@ -1,7 +1,7 @@
-/* css/components.css — Chamfered Panels, Window Headers, Sticker Badges & HUD Elements */
+/* css/components.css — Window Cards, Comic Panels, Buttons & Footer */
 
 /* ==========================================================================
-   1. HUD Navbar & Header Framing
+   1. Navbar
    ========================================================================== */
 .hud-navbar {
   position: fixed;
@@ -9,12 +9,13 @@
   left: 0;
   right: 0;
   z-index: 1050;
+  min-height: 60px;
   background-color: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: var(--nav-border);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
 }
 
 .hud-brand-container {
@@ -27,7 +28,7 @@
   width: 32px;
   height: 32px;
   background: var(--magenta);
-  border: 2px solid var(--paper);
+  border: 2px solid var(--panel-border-color);
   box-shadow: 2px 2px 0 var(--cyan);
   display: flex;
   align-items: center;
@@ -35,97 +36,69 @@
   font-family: var(--font-display);
   font-size: 1rem;
   color: #0d0d12;
-  transition: transform 0.15s ease;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .hud-navbar .navbar-brand:hover .hud-brand-mark {
-  transform: translate(-1px, -1px) scale(1.05);
+  transform: translate(-1px, -1px);
   box-shadow: 3px 3px 0 var(--acid-yellow);
 }
 
 .hud-brand-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.03em;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
 }
 
 .hud-brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--cyan);
-  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent-text);
+  font-weight: 500;
 }
 
-/* System Telemetry Core Status Strip */
-.hud-telemetry-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--panel-black);
-  border: 1px solid var(--panel-border-color);
-  padding: 4px 10px;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  color: var(--paper);
-  letter-spacing: 0.05em;
-}
-
-/* Tactical Navigation Links */
 .hud-nav-link {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text-primary) !important;
-  padding: 8px 14px !important;
-  position: relative;
-  transition: all 0.15s ease;
+  padding: 8px 12px !important;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  text-decoration: none !important;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .hud-nav-link:hover {
   color: var(--cyan) !important;
   background-color: rgba(0, 229, 255, 0.08);
-  text-decoration: none !important;
 }
 
-/* Active Indicator: Rotated Sticker Tag */
+body.light-mode .hud-nav-link:hover {
+  color: var(--magenta) !important;
+  background-color: rgba(255, 46, 136, 0.08);
+}
+
 .hud-nav-link.active {
   color: var(--magenta) !important;
 }
 
-.hud-nav-link.active::after {
-  content: '[ACTIVE]';
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  color: var(--ink);
-  background: var(--acid-yellow);
-  padding: 2px 4px;
-  border: 1px solid var(--panel-black);
-  transform: rotate(-3deg);
-  display: inline-block;
-  margin-left: 4px;
-  line-height: 1;
-}
-
-/* Theme Toggle Button */
 .hud-theme-toggle {
   background: var(--panel-surface);
   color: var(--text-primary);
   border: 2px solid var(--panel-border-color);
   box-shadow: 2px 2px 0 var(--magenta);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  padding: 6px 12px;
-  cursor: var(--cursor-pointer, pointer);
+  font-size: 13px;
+  font-weight: 500;
+  height: 36px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: all 0.1s linear;
+  gap: 8px;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
 .hud-theme-toggle:hover {
@@ -139,106 +112,21 @@
   box-shadow: 0 0 0 transparent;
 }
 
+body.light-mode .hud-theme-toggle {
+  background: #ffffff;
+  color: #111114;
+  border-color: #111114;
+  box-shadow: 2px 2px 0 #111114;
+}
+
+body.light-mode .hud-theme-toggle:hover {
+  background: #111114;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--magenta);
+}
 
 /* ==========================================================================
-   2. Tactical Ticker Banner
-   ========================================================================== */
-.tactical-ticker-container {
-  width: 100%;
-  background: var(--panel-black);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 2px solid var(--panel-border-color);
-  overflow: hidden;
-  position: relative;
-  z-index: 1040;
-}
-
-.ticker-caution-strip {
-  height: 2px;
-  width: 100%;
-  background: var(--panel-border-color);
-}
-
-.ticker-viewport {
-  overflow-x: auto;
-  padding: 8px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ticker-track {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  row-gap: 6px;
-  column-gap: 12px;
-  animation: none;
-}
-
-.ticker-track:hover {
-  animation-play-state: running;
-}
-
-.ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: normal;
-  color: var(--paper);
-  padding: 2px 8px;
-}
-
-.ticker-separator {
-  color: var(--magenta);
-  font-weight: bold;
-}
-
-.ticker-alert {
-  color: var(--acid-yellow);
-}
-
-.ticker-highlight {
-  color: var(--cyan);
-}
-
-
-/* ==========================================================================
-   3. Chamfered Panel Architecture
-   ========================================================================== */
-.chamfer-panel-wrap {
-  position: relative;
-  background: var(--panel-border-color);
-  padding: 2px;
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  filter: drop-shadow(4px 4px 0 var(--magenta));
-  transition: transform 0.15s ease-out, filter 0.15s ease-out;
-}
-
-body.light-mode .chamfer-panel-wrap {
-  filter: drop-shadow(4px 4px 0 var(--panel-black));
-}
-
-.chamfer-panel {
-  background: var(--panel-bg);
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  padding: 1.5rem;
-  color: var(--text-primary);
-  height: 100%;
-}
-
-.chamfer-panel-wrap:hover {
-  transform: translateY(-2px);
-  filter: drop-shadow(6px 6px 0 var(--cyan));
-}
-
-
-/* ==========================================================================
-   4. Window Frame Headers (OS / Anime Terminal)
+   2. Window Frame Cards (from DESIGN.md)
    ========================================================================== */
 .window-card {
   background: var(--panel-bg);
@@ -248,17 +136,16 @@ body.light-mode .chamfer-panel-wrap {
   flex-direction: column;
   height: 100%;
   position: relative;
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.window-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 6px 6px 0 var(--cyan);
+.window-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 var(--magenta);
 }
 
-.window-card:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 transparent !important;
+body.light-mode .window-card-interactive:hover {
+  box-shadow: 6px 6px 0 var(--magenta);
 }
 
 .window-header {
@@ -280,7 +167,7 @@ body.light-mode .chamfer-panel-wrap {
 .action-dot {
   width: 10px;
   height: 10px;
-  border-radius: 0; /* Hard edged */
+  border-radius: 0;
   border: 1px solid var(--panel-black);
   display: inline-block;
 }
@@ -299,67 +186,110 @@ body.light-mode .chamfer-panel-wrap {
 
 .window-title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
   color: var(--paper);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .window-body {
-  padding: 1.5rem;
+  padding: 24px;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-
-/* ==========================================================================
-   5. Scanline Media Frame
-   ========================================================================== */
-.scanline-frame {
+/* Preview Frame inside Window Cards (with subtle scanlines that clear on hover) */
+.preview-frame {
   position: relative;
   overflow: hidden;
   border: 2px solid var(--panel-border-color);
   background: var(--panel-black);
 }
 
-.scanline-frame::after {
+.preview-frame::after {
   content: '';
-  display: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 200ms linear;
 }
 
-.scanline-frame:hover::after,
-.window-card:hover .scanline-frame::after {
+.preview-frame:hover::after,
+.window-card:hover .preview-frame::after {
   opacity: 0;
 }
 
+.preview-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Chamfered Panel Architecture (for focal callouts) */
+.chamfer-panel-wrap {
+  position: relative;
+  background: var(--panel-border-color);
+  padding: 2px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  filter: drop-shadow(4px 4px 0 var(--magenta));
+}
+
+body.light-mode .chamfer-panel-wrap {
+  filter: drop-shadow(4px 4px 0 var(--panel-black));
+}
+
+.chamfer-panel {
+  background: var(--panel-bg);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  padding: 28px;
+  color: var(--text-primary);
+  height: 100%;
+}
+
+/* Sub-panels */
+.tactical-subpanel {
+  background: var(--panel-surface);
+  border: 2px solid var(--panel-border-color);
+  padding: 16px;
+  color: var(--text-primary);
+}
+
+body.light-mode .tactical-subpanel {
+  background: #ffffff;
+  border-color: #111114;
+  color: #111114;
+}
 
 /* ==========================================================================
-   6. Sticker Badges & Web 1.0 Micro-Stamps
+   3. Hard-Edged Tag Badges & Status Pill
    ========================================================================== */
 .sticker-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   padding: 4px 10px;
   border: 2px solid var(--panel-border-color);
   background: var(--panel-surface);
   color: var(--text-primary);
-  box-shadow: 2px 2px 0 var(--magenta);
-  cursor: var(--cursor-default, default);
+  box-shadow: 2px 2px 0 rgba(244, 242, 232, 0.22);
   transition: transform 150ms ease-out, box-shadow 150ms ease-out;
 }
 
-/* Alternating tilts */
 .sticker-badge:nth-child(odd) {
   transform: rotate(-1.5deg);
 }
@@ -369,71 +299,44 @@ body.light-mode .chamfer-panel-wrap {
 }
 
 .sticker-badge:hover {
-  transform: rotate(0deg) scale(1.05) !important;
-  box-shadow: 3px 3px 0 var(--cyan);
+  transform: rotate(0deg);
+  box-shadow: 3px 3px 0 var(--magenta);
 }
 
-.sticker-badge.badge-cyan {
-  background: var(--cyan);
-  color: var(--ink);
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--paper);
+body.light-mode .sticker-badge {
+  background: #ffffff;
+  color: #111114;
+  border-color: #111114;
+  box-shadow: 2px 2px 0 #111114;
 }
 
-.sticker-badge.badge-magenta {
-  background: var(--magenta);
-  color: #0d0d12;
-  border-color: var(--paper);
-  box-shadow: 2px 2px 0 var(--cyan);
+body.light-mode .sticker-badge:hover {
+  box-shadow: 3px 3px 0 var(--magenta);
 }
 
-.sticker-badge.badge-acid {
-  background: var(--acid-yellow);
-  color: var(--ink);
-  border-color: var(--panel-black);
-  box-shadow: 2px 2px 0 var(--magenta);
-}
-
-/* Web 1.0 Micro-Stamp Badges (88x31 inspired ratio) */
-.web1-stamp {
-  min-width: 104px;
-  height: auto;
-  min-height: 34px;
-  border: 1.5px solid var(--paper);
-  background: var(--panel-black) !important;
+.status-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: var(--font-pixel);
-  font-size: 0.75rem; /* 12px, passes 11px floor */
-  line-height: 1.25;
-  color: var(--paper) !important;
-  text-transform: uppercase;
-  box-shadow: 2px 2px 0 var(--magenta);
-  padding: 4px 8px;
-  user-select: none;
-  image-rendering: pixelated;
-  transition: all 0.15s ease;
+  gap: 8px;
+  background: var(--panel-black);
+  border: 2px solid var(--panel-border-color);
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
 }
 
-.web1-stamp:hover {
-  transform: scale(1.05);
-  box-shadow: 3px 3px 0 var(--cyan);
-  background: var(--magenta) !important;
-  color: #0d0d12 !important;
+.beacon-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--acid-yellow);
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid var(--panel-black);
 }
-
-body.light-mode .web1-stamp {
-  border-color: var(--paper);
-  background: var(--panel-black) !important;
-  color: var(--paper) !important;
-  box-shadow: 2px 2px 0 var(--panel-black);
-}
-
 
 /* ==========================================================================
-   7. Tactile Buttons
+   4. Tactile Buttons (Hard-Edged, Zero Gloss)
    ========================================================================== */
 .btn-tactical {
   display: inline-flex;
@@ -441,39 +344,22 @@ body.light-mode .web1-stamp {
   justify-content: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 10px 20px;
-  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 20px;
+  height: 44px;
   border: 2px solid var(--panel-border-color);
   background: var(--panel-surface);
   color: var(--text-primary);
   box-shadow: var(--hard-shadow);
-  cursor: var(--cursor-pointer, pointer);
   text-decoration: none !important;
-  position: relative;
-  z-index: 5;
   white-space: nowrap;
-  overflow: hidden;
-  transition: transform 60ms linear, box-shadow 60ms linear, background-color 0.15s ease, color 0.15s ease;
-}
-
-.btn-tactical::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: var(--chrome-sheen);
-  pointer-events: none;
+  transition: transform 80ms linear, box-shadow 80ms linear, background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
 
 .btn-tactical:hover {
   background: var(--cyan);
-  color: var(--ink) !important;
+  color: #0d0d12 !important;
   transform: translateY(-2px);
   box-shadow: 6px 6px 0 var(--magenta);
 }
@@ -486,26 +372,12 @@ body.light-mode .web1-stamp {
 .btn-tactical-primary {
   background: var(--magenta) !important;
   color: #0d0d12 !important;
-  font-weight: 700;
   border-color: var(--panel-border-color) !important;
   box-shadow: 4px 4px 0 var(--cyan);
 }
 
 .btn-tactical-primary:hover {
   background: var(--cyan) !important;
-  color: #0d0d12 !important;
-  box-shadow: 6px 6px 0 var(--acid-yellow);
-}
-
-.btn-tactical-cyan {
-  background: var(--cyan) !important;
-  color: #0d0d12 !important;
-  border-color: var(--panel-black);
-  box-shadow: 4px 4px 0 var(--magenta);
-}
-
-.btn-tactical-cyan:hover {
-  background: #00c4dc !important;
   color: #0d0d12 !important;
   box-shadow: 6px 6px 0 var(--acid-yellow);
 }
@@ -524,140 +396,237 @@ body.light-mode .web1-stamp {
   box-shadow: 6px 6px 0 var(--magenta);
 }
 
+.btn-tactical-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+body.light-mode main .btn-tactical-outline {
+  background: #ffffff !important;
+  color: #111114 !important;
+  border: 2px solid #111114 !important;
+  box-shadow: 3px 3px 0 #111114 !important;
+}
+
+body.light-mode main .btn-tactical-outline:hover {
+  background: #111114 !important;
+  color: #ffffff !important;
+  border-color: #111114 !important;
+  box-shadow: 5px 5px 0 var(--magenta) !important;
+}
+
+body.light-mode main .btn-tactical-primary {
+  background: var(--magenta) !important;
+  color: #0d0d12 !important;
+  border: 2px solid #111114 !important;
+  box-shadow: 4px 4px 0 #111114 !important;
+}
+
+body.light-mode main .btn-tactical-primary:hover {
+  background: var(--magenta-hover) !important;
+  color: #0d0d12 !important;
+  box-shadow: 6px 6px 0 var(--cyan) !important;
+}
 
 /* ==========================================================================
-   8. Tactical Form Inputs
+   5. Forms
    ========================================================================== */
+.form-tactical-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+  display: block;
+}
+
 .form-tactical-input {
   width: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 15px;
   background: var(--panel-surface);
   color: var(--text-primary);
   border: 2px solid var(--panel-border-color);
   box-shadow: 3px 3px 0 var(--panel-black);
-  padding: 12px 16px;
+  padding: 10px 14px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .form-tactical-input:focus {
   border-color: var(--cyan);
   box-shadow: 4px 4px 0 var(--magenta);
-  background: var(--panel-black);
-  color: var(--paper);
 }
 
-.form-tactical-label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--cyan);
-  margin-bottom: 6px;
-  display: block;
+body.light-mode .form-tactical-input {
+  background: #ffffff;
+  color: #111114;
+  border-color: #111114;
 }
 
+body.light-mode .form-tactical-input:focus {
+  border-color: var(--magenta);
+  box-shadow: 4px 4px 0 #111114;
+}
 
 /* ==========================================================================
-   9. Tactical Collaboration / Recommendation Showcase
+   6. Portrait Frame & Collaboration Panel
    ========================================================================== */
+.profile-tactical-frame {
+  position: relative;
+  display: inline-block;
+  border: 3px solid var(--panel-border-color);
+  background: var(--panel-black);
+  box-shadow: 8px 8px 0 var(--magenta);
+  padding: 8px;
+}
+
+body.light-mode .profile-tactical-frame {
+  box-shadow: 8px 8px 0 var(--panel-black);
+}
+
+.profile-tactical-frame img {
+  display: block;
+  object-fit: cover;
+}
+
+.frame-corner-tag {
+  position: absolute;
+  background: var(--panel-black);
+  border: 1px solid var(--panel-border-color);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cyan);
+  padding: 2px 8px;
+  z-index: 3;
+}
+
+.frame-corner-tag.tag-top-left {
+  top: -12px;
+  left: 12px;
+}
+
+.frame-corner-tag.tag-bottom-right {
+  bottom: -12px;
+  right: 12px;
+  color: var(--acid-yellow);
+}
+
 .tactical-collab-panel {
+  position: relative;
   background: var(--panel-surface);
   border: 3px solid var(--panel-border-color);
   box-shadow: 8px 8px 0 var(--magenta);
-  padding: 2.5rem;
-  position: relative;
+  padding: 32px;
 }
 
 .tactical-collab-panel::before {
-  content: 'COLLABORATION // DISPATCH';
+  content: 'Collaboration';
   position: absolute;
-  top: -12px;
+  top: -13px;
   left: 20px;
   background: var(--panel-black);
   border: 1px solid var(--panel-border-color);
   color: var(--acid-yellow);
-  font-family: var(--font-pixel);
-  font-size: 0.65rem;
-  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 10px;
 }
 
-.collab-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--panel-black);
-  border: 1px solid var(--panel-border-color);
-  padding: 6px 14px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--paper);
-  letter-spacing: normal;
-}
-
-.pillar-chip-tactical {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 8px 16px;
-  background: var(--panel-black);
-  border: 1px solid var(--panel-border-color);
-  box-shadow: 2px 2px 0 var(--cyan);
-  color: var(--paper);
+body.light-mode .tactical-collab-panel {
+  background: #ffffff;
+  box-shadow: 8px 8px 0 var(--panel-black);
 }
 
 /* ==========================================================================
-   10. Tactile Footer
+   7. Footer (Permanently Dark Terminal HUD)
    ========================================================================== */
 .hud-footer {
-  background: var(--panel-black);
+  background: var(--panel-black) !important;
+  color: var(--paper) !important;
   border-top: 2px solid var(--panel-border-color);
-  position: relative;
+  padding: 48px 0 32px;
 }
 
-.hud-footer::before {
-  display: none !important;
+.hud-footer a {
+  color: var(--paper) !important;
+  text-decoration: none;
 }
 
-/* Sub-panels & Channels */
-.tactical-subpanel,
-.tactical-channel-box {
-  background: var(--panel-surface);
-  border: 2px solid var(--panel-border-color);
-  color: var(--text-primary);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+.hud-footer a:not(.footer-social-btn):hover {
+  color: var(--cyan) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-body.light-mode .tactical-subpanel,
-body.light-mode .tactical-channel-box {
-  background: #ffffff !important;
-  border-color: #111114 !important;
-  color: #111114 !important;
+.hud-footer .text-muted-role,
+.hud-footer .text-secondary-role {
+  color: #b4b4c2 !important;
 }
 
-.tactical-channel-box a,
-body.light-mode .tactical-channel-box a {
-  color: var(--text-primary);
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--paper);
+  background: #18181d;
+  color: var(--paper) !important;
+  box-shadow: 3px 3px 0 var(--cyan);
+  text-decoration: none !important;
+  transition: transform 80ms linear, box-shadow 80ms linear, background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
 }
 
+.footer-social-btn:hover {
+  background: var(--cyan);
+  color: #0d0d12 !important;
+  border-color: var(--cyan);
+  box-shadow: 4px 4px 0 var(--magenta);
+  transform: translateY(-2px);
+}
+
+.footer-social-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0 0 0 transparent !important;
+}
+
+.footer-social-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 
 /* ==========================================================================
-   11. Responsive Layout Adaptations (Mobile & Tablet)
+   8. Icons (Uniform size & color role)
    ========================================================================== */
+.icon-box {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
 
-/* Tablet & Mobile Nav Drawer (below 992px) */
+/* ==========================================================================
+   9. Responsive
+   ========================================================================== */
 @media (max-width: 991.98px) {
   .hud-navbar .navbar-collapse {
     background: var(--panel-black);
     border: 2px solid var(--panel-border-color);
     box-shadow: 4px 4px 0 var(--panel-black);
-    padding: 1rem;
-    margin-top: 0.75rem;
+    padding: 16px;
+    margin-top: 12px;
   }
 
   body.light-mode .hud-navbar .navbar-collapse {
@@ -670,69 +639,28 @@ body.light-mode .tactical-channel-box a {
     display: flex;
     width: 100%;
     min-height: 44px;
-    padding: 12px 14px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  body.light-mode .hud-navbar .hud-nav-link {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 10px 12px !important;
   }
 
   .hud-navbar .hud-theme-toggle {
     width: 100%;
     justify-content: center;
     min-height: 44px;
-    margin-top: 0.75rem;
+    margin-top: 8px;
   }
 }
 
-/* Mobile Devices (below 768px) */
 @media (max-width: 767.98px) {
-  /* Ticker Status Strip */
-  .tactical-ticker-container {
-    margin-top: 56px;
-  }
-
-  .ticker-viewport {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 6px 12px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    justify-content: flex-start;
-  }
-
-  .ticker-viewport::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ticker-track {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-
-  .ticker-item {
-    white-space: nowrap;
-    font-size: 0.76rem;
-    flex-shrink: 0;
-  }
-
-  .ticker-separator {
-    flex-shrink: 0;
-  }
-
-  /* Cards & Frames */
   .window-body {
-    padding: 1.25rem 1rem;
+    padding: 20px;
   }
 
-  .window-card {
+  .tactical-collab-panel {
+    padding: 24px 20px;
     box-shadow: 4px 4px 0 var(--magenta);
   }
 
   .profile-tactical-frame {
-    max-width: 100%;
     box-shadow: 4px 4px 0 var(--magenta);
     padding: 6px;
   }
@@ -742,74 +670,14 @@ body.light-mode .tactical-channel-box a {
     height: auto;
   }
 
-  .frame-corner-tag {
-    font-size: 0.65rem;
-    padding: 2px 5px;
-  }
-
-  .tactical-collab-panel {
-    padding: 1.5rem 1rem !important;
-    box-shadow: 4px 4px 0 var(--magenta) !important;
-  }
-
-  /* Form Inputs (prevent iOS Safari zoom with 16px font-size) */
   .form-tactical-input {
     font-size: 16px;
     min-height: 44px;
-    padding: 10px 14px;
-  }
-
-  /* Footer touch targets */
-  .footer-social-btn {
-    min-width: 44px;
-    min-height: 44px;
   }
 }
 
-/* Small Phones (below 576px) */
 @media (max-width: 575.98px) {
-  /* Touch-friendly full-width buttons in hero and project actions */
-  .hero-section .d-flex.flex-wrap.gap-3 a,
-  .hero-section .btn-tactical {
+  .hero-actions .btn-tactical {
     width: 100%;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .window-body .d-flex.justify-content-between.align-items-center {
-    flex-direction: column;
-    gap: 10px;
-    align-items: stretch !important;
-  }
-
-  .window-body .d-flex.justify-content-between.align-items-center .btn-tactical {
-    width: 100%;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .tactical-channel-box {
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
-  .pillar-chip-tactical {
-    width: 100%;
-    justify-content: flex-start;
-  }
-}
-
-/* Touch screen interaction polish: remove sticky hover states */
-@media (hover: none) and (pointer: coarse) {
-  .btn-tactical:hover,
-  .card:hover,
-  .window-card:hover {
-    transform: none !important;
-  }
-
-  .btn-tactical:active,
-  .window-card:active {
-    transform: translate(2px, 2px) !important;
-    box-shadow: 0 0 0 transparent !important;
   }
 }

@@ -4,48 +4,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bret Muchoni — Software Developer & Engineering Graduate</title>
+  <title>Bret Muchoni — Software Developer</title>
   <meta name="description"
-    content="Tactical developer portfolio of Bret Muchoni. Pop Art meets 90s tactical anime HUD UI. Full-stack engineering, web & mobile applications.">
+    content="Portfolio of Bret Muchoni, a software developer and computer systems engineering graduate building web and mobile applications.">
 
-  <!-- Google Fonts Preconnect & Imports -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-  <!-- Vendor CSS (Hosted Locally — Zero CDN Tracking / Zero Dependencies) -->
+  <!-- Vendor CSS -->
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/vendor/all.min.css">
 
-  <!-- Tactical Design System v2.2 Modular CSS -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
+  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 
-  <!-- Open Graph / Social Media Meta Tags -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bret Muchoni // Software Developer Portfolio (v2.2)">
+  <meta property="og:title" content="Bret Muchoni — Software Developer">
   <meta property="og:description"
-    content="Software Developer & Engineering Graduate specializing in high-performance web and mobile applications.">
+    content="Software developer and computer systems engineer building web and mobile applications.">
   <meta property="og:image" content="assets/profile.jpg">
 
-  <!-- Twitter Card Meta Tags -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bret Muchoni // Software Developer">
+  <meta name="twitter:title" content="Bret Muchoni — Software Developer">
   <meta name="twitter:description"
-    content="Software Developer & Engineering Graduate specializing in web and mobile applications.">
+    content="Software developer and computer systems engineer building web and mobile applications.">
   <meta name="twitter:image" content="assets/profile.jpg">
 </head>
 
-<body class="dark-mode">
-  <!-- Tactical Shutter Transition Curtain (HyperFrames Scene Transition) -->
+<body class="light-mode">
+  <!-- Tactical Shutter Transition Curtain -->
   <div id="tactical-shutter" class="tactical-shutter-overlay" aria-hidden="true">
     <div class="shutter-blade-top"></div>
     <div class="shutter-telemetry">
@@ -54,164 +50,85 @@
     </div>
     <div class="shutter-blade-bottom"></div>
   </div>
-  <!-- HUD Navigation Bar Container -->
+  <!-- Navigation -->
   <div id="navbar-container"></div>
 
-  <!-- Industrial Status Bar -->
-  <div class="tactical-ticker-container" id="tactical-ticker" style="margin-top: 60px;">
-    <div class="ticker-caution-strip"></div>
-    <div class="ticker-viewport">
-      <div class="ticker-track">
-        <span class="ticker-item"><span class="ticker-alert"><span class="beacon-dot"></span> STATUS:</span>
-          OPEN TO COLLABORATE</span>
-        <span class="ticker-separator">//</span>
-        <span class="ticker-item"><span class="ticker-highlight">CORE STACK:</span> REACT &bull; TYPESCRIPT &bull; C#
-          .NET &bull; FLUTTER &bull; SUPABASE</span>
-        <span class="ticker-separator">//</span>
-        <span class="ticker-item"><span class="ticker-highlight">DEGREE:</span> BSC COMPUTER SYSTEMS ENG</span>
-        <span class="ticker-separator">//</span>
-        <span class="ticker-item"><span class="ticker-alert">SPECIALIZATION:</span> FULL-STACK &bull; MOBILE &bull;
-          WEB</span>
-      </div>
-    </div>
-    <div class="ticker-caution-strip"></div>
-  </div>
-
-  <!-- Main Viewport Container -->
-  <main class="py-4">
-    <div id="app-content">
-      <!-- SPA Content dynamically injected here -->
-    </div>
+  <!-- Main Content -->
+  <main>
+    <div id="app-content"></div>
   </main>
 
-  <!-- Tactical Footer (v2.2 Industrial Retro-Tech) -->
-  <footer class="hud-footer py-5 mt-5">
+  <!-- Footer -->
+  <footer class="hud-footer mt-5">
     <div class="container">
       <div class="row g-4 align-items-start mb-4">
-        <!-- Brand & Engineering Narrative -->
         <div class="col-lg-5">
           <div class="d-flex align-items-center gap-2 mb-3">
             <div class="hud-brand-mark">B</div>
-            <h4 class="font-display mb-0" style="color: var(--paper); font-size: 1.25rem;">bret's corner</h4>
+            <span class="hud-brand-title" style="color: var(--paper);">bretmuchoni<span class="hud-brand-sub" style="color: var(--cyan);">.dev</span></span>
           </div>
-          <p class="font-mono text-muted-tactical small mb-3" style="line-height: 1.6;">
-            Software Developer and Computer Systems Engineer. Building tactile, high-contrast digital products with
-            clean architecture and zero fluff.
+          <p class="text-secondary-role small mb-2" style="line-height: 1.6;">
+            Software developer and computer systems engineer building web apps, mobile apps, and open-source tools.
           </p>
-
-          <!-- Authentic Competency Badges -->
-          <div class="d-flex flex-wrap gap-2 pt-2">
-            <div class="web1-stamp" title="Accessible Semantic Web">
-              HTML5<br>// A11Y
-            </div>
-            <div class="web1-stamp" style="border-color: var(--cyan); color: var(--cyan);"
-              title="Modern TypeScript & React">
-              TYPESCRIPT<br>// REACT
-            </div>
-            <div class="web1-stamp" style="border-color: var(--acid-yellow); color: var(--acid-yellow);"
-              title="Enterprise Backend Systems">
-              C# .NET<br>// CORE
-            </div>
-            <div class="web1-stamp" style="border-color: var(--magenta); color: var(--magenta);"
-              title="Cross Platform Mobile">
-              FLUTTER<br>// DART
-            </div>
-          </div>
+          <p class="font-mono text-muted-role small mb-0">
+            Harare, Zimbabwe (UTC+2)
+          </p>
         </div>
 
-        <!-- Quick Navigation -->
         <div class="col-6 col-lg-3">
-          <div class="telemetry-header mb-3">
-            <span class="code-index">[DIR]</span>
-            <span>NAVIGATION</span>
-          </div>
-          <ul class="list-unstyled font-mono small d-flex flex-column gap-2 mb-0">
+          <h2 class="h6 mb-3" style="color: var(--paper);">Pages</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li>
-              <a href="#home" class="d-inline-flex align-items-center gap-2">
-                <i class="fas fa-chevron-right text-magenta" style="font-size: 0.75rem;"></i>
-                01. Home
-              </a>
-            </li>
-            <li>
-              <a href="#projects" class="d-inline-flex align-items-center gap-2">
-                <i class="fas fa-chevron-right text-magenta" style="font-size: 0.75rem;"></i>
-                02. Projects
-              </a>
-            </li>
-            <li>
-              <a href="#about" class="d-inline-flex align-items-center gap-2">
-                <i class="fas fa-chevron-right text-magenta" style="font-size: 0.75rem;"></i>
-                03. About
-              </a>
-            </li>
-            <li>
-              <a href="#contact" class="d-inline-flex align-items-center gap-2">
-                <i class="fas fa-chevron-right text-magenta" style="font-size: 0.75rem;"></i>
-                04. Contact
-              </a>
-            </li>
-            <li>
-              <a href="https://blog.bretmuchoni.dev" target="_blank" rel="noopener"
-                class="d-inline-flex align-items-center gap-2">
-                <i class="fas fa-chevron-right text-magenta" style="font-size: 0.75rem;"></i>
-                05. Blog <i class="fas fa-external-link-alt ms-1" style="font-size: 0.65rem; opacity: 0.7;"></i>
+              <a href="https://blog.bretmuchoni.dev" target="_blank" rel="noopener noreferrer"
+                class="d-inline-flex align-items-center gap-1">
+                Blog <i class="fas fa-external-link-alt" style="font-size: 11px;"></i>
               </a>
             </li>
           </ul>
         </div>
 
-        <!-- Connect Channels -->
         <div class="col-6 col-lg-4">
-          <div class="telemetry-header mb-3">
-            <span class="code-index">[COM]</span>
-            <span>CONNECT</span>
-          </div>
-          <div class="d-flex flex-wrap gap-2 mb-3">
+          <h2 class="h6 mb-3" style="color: var(--paper);">Connect</h2>
+          <div class="d-flex flex-wrap gap-3">
             <a href="https://github.com/bretmuchow07" class="footer-social-btn" target="_blank" rel="noopener"
               aria-label="GitHub">
-              <i class="fab fa-github"></i> GITHUB
+              <i class="fab fa-github"></i> GitHub
             </a>
             <a href="https://www.linkedin.com/in/bret-muchoni-a16b40222/" class="footer-social-btn" target="_blank"
               rel="noopener" aria-label="LinkedIn">
-              <i class="fab fa-linkedin"></i> LINKEDIN
+              <i class="fab fa-linkedin"></i> LinkedIn
             </a>
             <a href="mailto:bmuchow07@gmail.com" class="footer-social-btn" target="_blank" rel="noopener"
               aria-label="Email">
-              <i class="fas fa-envelope"></i> EMAIL
+              <i class="fas fa-envelope"></i> Email
             </a>
             <a href="https://x.com/bret9844" class="footer-social-btn" target="_blank" rel="noopener"
-              aria-label="Twitter">
-              <i class="fab fa-x-twitter"></i> X.COM
+              aria-label="X">
+              <i class="fab fa-x-twitter"></i> X
             </a>
-          </div>
-          <div class="font-mono text-muted-tactical" style="font-size: 0.75rem;">
-            HARARE (UTC+2) &bull; REMOTE READY
           </div>
         </div>
       </div>
 
-      <hr style="border-color: var(--panel-border-color); opacity: 0.3;" class="my-4">
+      <hr style="border-color: rgba(244, 242, 232, 0.2); opacity: 1;" class="my-4">
 
-      <div class="row align-items-center font-mono small text-muted-tactical">
-        <div class="col-md-6">
-          &copy; 2026 BRET MUCHONI &bull; SYSTEMS ENGINEER &bull; ALL RIGHTS RESERVED.
-        </div>
-        <div class="col-md-6 text-md-end mt-2 mt-md-0 font-mono small text-muted-tactical">
-          HIGH CONTRAST &bull; ZERO FLUFF &bull; ACCESSIBLE
-        </div>
+      <div class="font-mono small text-muted-role">
+        &copy; 2026 Bret Muchoni
       </div>
     </div>
   </footer>
 
-  <!-- Vendor JS (Hosted Locally — Zero CDN Tracking / Zero Dependencies) -->
+  <!-- Vendor JS -->
   <script src="js/vendor/bootstrap.bundle.min.js"></script>
 
-  <!-- Project & Testimonial Data -->
+  <!-- App Data & Scripts -->
   <script src="js/projects-data.js"></script>
   <script src="js/testimonials-data.js"></script>
   <script src="js/contact.js"></script>
-
-  <!-- Core App & Router Script -->
   <script src="js/script.js"></script>
 </body>
 

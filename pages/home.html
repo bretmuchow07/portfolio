@@ -1,63 +1,56 @@
-<!-- pages/home.html — Tactical Pop-Art Hero & Mission Overview (v2.2) -->
+<!-- pages/home.html -->
 
 <!-- Hero Section -->
-<section class="hero-section py-5" data-aos="fade-up">
-  <div class="container py-lg-4">
+<section class="py-4 py-lg-5">
+  <div class="container">
     <div class="row align-items-center g-5">
-      <!-- Profile Column with Tactical Framing -->
-      <div class="col-lg-5 text-center" data-aos="fade-right">
-        <div class="position-relative d-inline-block">
+      <div class="col-lg-5 text-center text-lg-start">
+        <div class="d-inline-block text-center">
           <div class="profile-tactical-frame">
-            <span class="frame-corner-tag tag-top-left">BRET MUCHONI</span>
-            <span class="frame-corner-tag tag-bottom-right">HARARE, ZW</span>
+            <span class="frame-corner-tag tag-top-left">Bret Muchoni</span>
+            <span class="frame-corner-tag tag-bottom-right">Harare, ZW</span>
             <img src="assets/profile.jpg" alt="Bret Muchoni" width="280" height="280" class="img-fluid" />
           </div>
-          <!-- Sub-badge under portrait -->
           <div class="mt-3 d-flex justify-content-center">
-            <div class="hud-telemetry-badge">
+            <div class="status-pill">
               <span class="beacon-dot"></span>
-              <span>OPEN TO COLLABORATE</span>
+              <span>Open to collaborate</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Hero Pitch & Telemetry Details -->
-      <div class="col-lg-7" data-aos="fade-left">
-        <div class="telemetry-header">
-          <span class="code-index">[DEV]</span>
-          <span>FULL-STACK SOFTWARE DEVELOPER</span>
-        </div>
-
+      <div class="col-lg-7">
+        <span class="section-kicker">Bret Muchoni &middot; Harare, Zimbabwe</span>
         <h1 class="hero-headline">
           HEY, I'M BRET!
         </h1>
 
         <div class="d-flex flex-wrap gap-2 mb-3">
-          <span class="sticker-badge badge-cyan">
+          <span class="sticker-badge">
             <i class="fas fa-terminal me-1"></i>SOFTWARE_DEV
           </span>
-          <span class="sticker-badge badge-magenta">
+          <span class="sticker-badge">
             <i class="fas fa-microchip me-1"></i>SYSTEMS_ENG_BSC
           </span>
-          <span class="sticker-badge badge-acid">
+          <span class="sticker-badge">
             <i class="fas fa-bolt me-1"></i>FULL_STACK
           </span>
         </div>
 
-        <p class="lead-tactical mb-4" id="hero-lead">
+        <p class="lead-copy mb-4" id="hero-lead">
           I enjoy building things, breaking down problems and figuring out how to make ideas work. As a software
           developer and computer systems engineer, I work across web and mobile development, bringing together my
           interests in technology, design and problem-solving. I'm always curious about what's possible and enjoy
-          finding better, more thoughtful ways to build. </p>
+          finding better, more thoughtful ways to build.
+        </p>
 
-        <!-- Tactile Action Buttons -->
-        <div class="d-flex flex-wrap gap-3 pt-2">
+        <div class="hero-actions d-flex flex-wrap gap-3">
           <a href="#contact" class="btn-tactical btn-tactical-primary">
-            <i class="fas fa-paper-plane me-2"></i>GET IN TOUCH
+            Get in touch
           </a>
           <a href="assets/bret-muchoni.pdf" target="_blank" class="btn-tactical btn-tactical-outline">
-            <i class="fas fa-download me-2"></i>DOWNLOAD CV (PDF)
+            Download CV (PDF)
           </a>
         </div>
       </div>
@@ -65,23 +58,16 @@
   </div>
 </section>
 
-<!-- Skills Section / Core Modules -->
-<section class="skills-section py-5 my-4" data-aos="fade-up">
+<!-- Capabilities Section -->
+<section class="py-5">
   <div class="container">
-    <div class="text-center mb-5">
-      <div class="telemetry-header mx-auto">
-        <span class="code-index">[02]</span>
-        <span>ENGINEERING COMPETENCIES</span>
-      </div>
-      <h2 class="section-title">CORE CAPABILITIES</h2>
-      <p class="text-muted-tactical font-mono mx-auto small" style="max-width: 55ch;">
-        Engineering robust solutions across the entire system lifecycle.
-      </p>
+    <div class="mb-4">
+      <span class="section-kicker">Capabilities</span>
+      <h2 class="section-title">What I work on</h2>
     </div>
 
     <div class="row g-4">
-      <!-- Module 1: Frontend Architecture -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-4 col-md-6">
         <div class="window-card">
           <div class="window-header">
             <div class="window-action-dots">
@@ -89,31 +75,26 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">FRONTEND ARCHITECTURE</span>
+            <span class="window-title">Frontend architecture</span>
           </div>
           <div class="window-body">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <i class="fas fa-layer-group text-magenta fs-2"></i>
-              <div>
-                <h4 class="font-display h5 mb-0">FRONTEND ARCHITECTURE</h4>
-                <span class="font-mono text-muted-tactical small">REACT &bull; FLUTTER &bull; TAILWIND</span>
-              </div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="icon-box"><i class="fas fa-layer-group"></i></span>
+              <h3 class="h5 mb-0">Frontend architecture</h3>
             </div>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Crafting responsive, low-latency client interfaces and mobile applications. State management, component
-              modularity, and accessible UI interactions.
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Responsive web interfaces and cross-platform mobile apps with clear state management, modular components, and accessible interactions.
             </p>
-            <div class="d-flex flex-wrap gap-1 mt-auto">
-              <span class="sticker-badge badge-cyan">REACT</span>
-              <span class="sticker-badge">FLUTTER</span>
-              <span class="sticker-badge">TYPESCRIPT</span>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <span class="sticker-badge">React</span>
+              <span class="sticker-badge">Flutter</span>
+              <span class="sticker-badge">TypeScript</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Module 2: Backend & Distributed Data -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+      <div class="col-lg-4 col-md-6">
         <div class="window-card">
           <div class="window-header">
             <div class="window-action-dots">
@@ -121,31 +102,26 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">BACKEND & DATA PIPELINES</span>
+            <span class="window-title">Backend &amp; data</span>
           </div>
           <div class="window-body">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <i class="fas fa-server text-cyan fs-2"></i>
-              <div>
-                <h4 class="font-display h5 mb-0">BACKEND & DATA PIPELINES</h4>
-                <span class="font-mono text-muted-tactical small">C# .NET &bull; NODE &bull; POSTGRES</span>
-              </div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="icon-box"><i class="fas fa-server"></i></span>
+              <h3 class="h5 mb-0">Backend &amp; data</h3>
             </div>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Building resilient REST APIs, microservices, and database layers with PostgreSQL, Supabase, and ASP.NET
-              Core. Secure auth, caching, and background workers.
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              REST APIs, relational schemas, authentication, and background jobs built with ASP.NET Core, Node.js, PostgreSQL, and Supabase.
             </p>
-            <div class="d-flex flex-wrap gap-1 mt-auto">
-              <span class="sticker-badge badge-magenta">C# .NET</span>
-              <span class="sticker-badge">SUPABASE</span>
-              <span class="sticker-badge">POSTGRES</span>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <span class="sticker-badge">C# .NET</span>
+              <span class="sticker-badge">Supabase</span>
+              <span class="sticker-badge">PostgreSQL</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Module 3: Systems & UX Engineering -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+      <div class="col-lg-4 col-md-6">
         <div class="window-card">
           <div class="window-header">
             <div class="window-action-dots">
@@ -153,24 +129,20 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">SYSTEMS & UX METRICS</span>
+            <span class="window-title">Systems &amp; quality</span>
           </div>
           <div class="window-body">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <i class="fas fa-microchip text-warning fs-2"></i>
-              <div>
-                <h4 class="font-display h5 mb-0">SYSTEMS & UX METRICS</h4>
-                <span class="font-mono text-muted-tactical small">PROTOTYPING &bull; A/B &bull; PERFORMANCE</span>
-              </div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="icon-box"><i class="fas fa-sliders-h"></i></span>
+              <h3 class="h5 mb-0">Systems &amp; quality</h3>
             </div>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Translating complex problem spaces into intuitive operator dashboards. Performance
-              audits, automated testing, and zero UX drag.
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Translating complex requirements into clear interfaces, backed by performance profiling, automated testing, and containerized deployments.
             </p>
-            <div class="d-flex flex-wrap gap-1 mt-auto">
-              <span class="sticker-badge badge-acid">TESTING</span>
-              <span class="sticker-badge">METRICS</span>
-              <span class="sticker-badge">DOCKER</span>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <span class="sticker-badge">Testing</span>
+              <span class="sticker-badge">Performance</span>
+              <span class="sticker-badge">Docker</span>
             </div>
           </div>
         </div>
@@ -179,119 +151,109 @@
   </div>
 </section>
 
-<!-- Featured Projects Grid -->
-<section class="projects-section py-5 my-4" data-aos="fade-up">
+<!-- Featured Projects -->
+<section class="py-5">
   <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div>
-        <div class="telemetry-header">
-          <span class="code-index">[03]</span>
-          <span>FEATURED WORK</span>
-        </div>
-        <h2 class="section-title mb-0">FEATURED PROJECTS</h2>
+        <span class="section-kicker">Selected work</span>
+        <h2 class="section-title mb-0">Featured projects</h2>
       </div>
-      <a href="#projects" class="btn-tactical btn-tactical-outline mt-3 mt-md-0">
-        <i class="fas fa-folder-open me-2"></i>VIEW ALL PROJECTS
+      <a href="#projects" class="btn-tactical btn-tactical-outline btn-tactical-sm">
+        View all projects
       </a>
     </div>
 
     <div class="row g-4">
-      <!-- Featured Project 1: Clipse Video Player -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-        <div class="window-card">
+      <div class="col-lg-4 col-md-6">
+        <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
               <span class="action-dot action-dot-close"></span>
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">CLIPSE VIDEO PLAYER</span>
+            <span class="window-title">Clipse Video Player</span>
           </div>
           <div class="window-body">
-            <div class="scanline-frame mb-3 p-3 text-center" style="background: var(--panel-black);">
-              <i class="fas fa-play-circle text-magenta display-4 my-2"></i>
-              <div class="font-pixel text-cyan small">NPM // v1.1.0 STABLE</div>
+            <div class="preview-frame mb-3" style="height: 180px;">
+              <img src="assets/clipse-video-player-preview.png" alt="Clipse Video Player interface" />
             </div>
-            <h4 class="font-display h5 mb-2">CLIPSE VIDEO PLAYER</h4>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Modular, zero-dependency HTML5 player (&lt;14 kB) engineered for 60fps RAF scrubbing, WCAG AAA accessibility, YouTube hotkeys, and zero SPA memory leaks.
+            <h3 class="h5 mb-2">Clipse Video Player</h3>
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Modular HTML5 video player (&lt;14 kB) with 60fps scrubbing, keyboard shortcuts, WCAG AAA accessibility, and clean SPA teardown.
             </p>
-            <div class="d-flex justify-content-between align-items-center pt-2">
-              <div class="d-flex gap-1">
-                <span class="sticker-badge">JS</span>
-                <span class="sticker-badge">NPM v1.1.0</span>
-                <span class="sticker-badge">TS</span>
+            <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="sticker-badge">JS / TS</span>
+                <span class="sticker-badge">npm v1.1.0</span>
               </div>
-              <a href="#project-clipse-video-player" class="btn-tactical btn-tactical-primary py-1 px-3 small">
-                VIEW PROJECT
+              <a href="#project-clipse-video-player" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View project
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Featured Project 2: DementiaCare App -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-        <div class="window-card">
+      <div class="col-lg-4 col-md-6">
+        <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
               <span class="action-dot action-dot-close"></span>
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">DEMENTIACARE APP</span>
+            <span class="window-title">DementiaCare App</span>
           </div>
           <div class="window-body">
-            <div class="scanline-frame mb-3 p-3 text-center" style="background: var(--panel-black);">
-              <i class="fas fa-heartbeat text-danger display-4 my-2"></i>
-              <div class="font-pixel text-cyan small">HEALTHCARE // MOBILE</div>
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 180px; padding: 24px; background: #111114;">
+              <i class="fas fa-heartbeat mb-2" style="font-size: 32px; color: #f4f2e8;"></i>
+              <span class="font-mono" style="font-size: 12px; color: #f4f2e8;">Flutter &middot; Supabase</span>
             </div>
-            <h4 class="font-display h5 mb-2">DEMENTIACARE APP</h4>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Flutter and Supabase healthcare platform supporting dementia patients and caregivers with telemetry and
-              cognitive tracking.
+            <h3 class="h5 mb-2">DementiaCare App</h3>
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Mobile healthcare app supporting dementia patients and caregivers with mood logging, memory galleries, and image context descriptions.
             </p>
-            <div class="d-flex justify-content-between align-items-center pt-2">
-              <div class="d-flex gap-1">
-                <span class="sticker-badge">FLUTTER</span>
-                <span class="sticker-badge">SUPABASE</span>
+            <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="sticker-badge">Flutter</span>
+                <span class="sticker-badge">Supabase</span>
               </div>
-              <a href="#project-dementia-care" class="btn-tactical btn-tactical-primary py-1 px-3 small">
-                VIEW PROJECT
+              <a href="#project-dementia-care" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View project
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Featured Project 3: Shona Wordle -->
-      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-        <div class="window-card">
+      <div class="col-lg-4 col-md-6">
+        <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
               <span class="action-dot action-dot-close"></span>
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">SHONA WORDLE</span>
+            <span class="window-title">Shona Wordle</span>
           </div>
           <div class="window-body">
-            <div class="scanline-frame mb-3 p-3 text-center" style="background: var(--panel-black);">
-              <i class="fas fa-language text-cyan display-4 my-2"></i>
-              <div class="font-pixel text-acid small">LINGUISTICS // BANTU</div>
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 180px; padding: 24px; background: #111114;">
+              <i class="fas fa-language mb-2" style="font-size: 32px; color: #f4f2e8;"></i>
+              <span class="font-mono" style="font-size: 12px; color: #f4f2e8;">Shona lexicon &middot; Web game</span>
             </div>
-            <h4 class="font-display h5 mb-2">SHONA WORDLE</h4>
-            <p class="font-mono text-muted-tactical small flex-grow-1 mb-3">
-              Localized cultural word-puzzle engine built for Bantu language preservation, algorithmic validation, and
-              tactile gameplay.
+            <h3 class="h5 mb-2">Shona Wordle</h3>
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Daily 5-letter Shona word puzzle built to support local language learning with a curated dictionary and streak tracking.
             </p>
-            <div class="d-flex justify-content-between align-items-center pt-2">
-              <div class="d-flex gap-1">
-                <span class="sticker-badge">JS</span>
-                <span class="sticker-badge">LOCALIZATION</span>
+            <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="sticker-badge">JavaScript</span>
+                <span class="sticker-badge">CSS Grid</span>
               </div>
-              <a href="#project-shona-wordle" class="btn-tactical btn-tactical-primary py-1 px-3 small">
-                VIEW PROJECT
+              <a href="#project-shona-wordle" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View project
               </a>
             </div>
           </div>
@@ -301,51 +263,32 @@
   </div>
 </section>
 
-<!-- Tactical Collaboration & Testimonials Showcase -->
-<section class="testimonials-section py-5 my-4" id="testimonials-section">
+<!-- Collaboration & Testimonials -->
+<section class="py-5" id="testimonials-section">
   <div id="testimonials-wrapper">
-    <div class="container" data-aos="fade-up">
+    <div class="container">
       <div class="tactical-collab-panel">
         <div class="row align-items-center g-4">
           <div class="col-lg-8">
-            <div class="collab-status-badge mb-3">
+            <div class="status-pill mb-3">
               <span class="beacon-dot"></span>
-              <span class="font-mono" style="font-size: 0.82rem; color: var(--acid-yellow); font-weight: 600;">OPEN FOR
-                COLLABORATION & SIDE BUILDS</span>
+              <span>Open for collaboration &amp; side builds</span>
             </div>
-            <h3 class="font-display h3 mb-3 text-magenta">RECOMMENDATIONS & DISPATCH</h3>
-            <p class="font-mono text-muted-tactical lead-tactical mb-4" style="font-size: 1rem;">
-              Have we collaborated on an engineering sprint, system deployment, hackathon, or client project? I am
-              always actively welcoming peer endorsements, code reviews, and partner recommendations to broadcast on
-              this terminal.
+            <h2 class="section-title mb-3">Worked together?</h2>
+            <p class="text-secondary-role mb-0" style="font-size: 16px;">
+              If we have collaborated on a project, sprint, or hackathon, feel free to share a short note or recommendation.
             </p>
-
-            <!-- Working Pillars -->
-            <div class="d-flex flex-wrap gap-2 mb-4">
-              <span class="pillar-chip-tactical">
-                <i class="fas fa-terminal text-cyan"></i> CLEAN & SCALABLE CODE
-              </span>
-              <span class="pillar-chip-tactical">
-                <i class="fas fa-users-cog text-magenta"></i> TEAM-ORIENTED MINDSET
-              </span>
-              <span class="pillar-chip-tactical">
-                <i class="fas fa-stopwatch text-warning"></i> RAPID, RELIABLE DELIVERY
-              </span>
-            </div>
           </div>
 
-          <div class="col-lg-4 text-lg-end">
-            <div class="d-flex flex-column gap-3">
+          <div class="col-lg-4">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-3">
               <a href="mailto:bmuchow07@gmail.com?subject=Recommendation%20for%20Bret%20Muchoni&body=Hey%20Bret%2C%0A%0AHere%20is%20my%20recommendation%20%2F%20feedback%3A%0A%0A"
-                class="btn-tactical btn-tactical-primary py-3">
-                <i class="fas fa-pen-nib me-2"></i>LEAVE FEEDBACK
+                class="btn-tactical btn-tactical-primary">
+                Leave feedback
               </a>
               <a href="https://www.linkedin.com/in/bret-muchoni-a16b40222/" target="_blank" rel="noopener"
-                class="btn-tactical btn-tactical-outline py-3">
-                <i class="fab fa-linkedin me-2"></i>CONNECT ON LINKEDIN
-              </a>
-              <a href="#contact" class="btn-tactical py-2">
-                <i class="fas fa-envelope me-2"></i>SEND MESSAGE
+                class="btn-tactical btn-tactical-outline">
+                LinkedIn
               </a>
             </div>
           </div>

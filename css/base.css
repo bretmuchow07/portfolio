@@ -1,4 +1,4 @@
-/* css/base.css — Typography Hierarchy, Resets & Global Canvas */
+/* css/base.css — Typography Hierarchy, Resets & Halftone Canvas */
 
 *,
 *::before,
@@ -6,7 +6,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -16,45 +17,32 @@ html, body {
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--canvas-bg);
+  background-image: radial-gradient(var(--halftone-tone) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  background-position: 0 0;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   cursor: var(--cursor-default);
+  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
 }
 
-/* Windows 95 Pixel Art Interactive Pointers */
 a,
 button,
 [role="button"],
 input[type="submit"],
 input[type="button"],
 input[type="reset"],
-input[type="checkbox"],
-input[type="radio"],
 select,
 .btn,
 .btn-tactical,
 .nav-link,
 .hud-nav-link,
-.hud-theme-toggle,
-.portfolio-tab-btn,
-.interactive,
-.pointer,
-.theme-toggle-btn,
-.project-card,
-.testimonial-card,
-.hud-stamp-badge,
-.badge-pill,
-.badge,
-.hud-tab-btn,
-.filter-btn,
-.nav-item,
-summary {
+.hud-theme-toggle {
   cursor: var(--cursor-pointer) !important;
 }
 
-/* Windows 95 Pixel Art Text Inputs */
 input[type="text"],
 input[type="email"],
 input[type="search"],
@@ -65,21 +53,7 @@ textarea {
   cursor: var(--cursor-text) !important;
 }
 
-/* Procedural Halftone Dot Background Canvas */
-body {
-  background-image: radial-gradient(var(--halftone-tone) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
-  background-position: 0 0;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* Tactical Selection Highlight */
 ::selection {
-  background-color: var(--magenta);
-  color: #0d0d12;
-}
-
-::-moz-selection {
   background-color: var(--magenta);
   color: #0d0d12;
 }
@@ -89,44 +63,52 @@ body {
   width: 10px;
   height: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--panel-black);
-  border-left: 1px solid var(--panel-surface);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--magenta);
   border: 2px solid var(--panel-black);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cyan);
 }
 
-/* Typography Hierarchy */
-h1, h2, h3, h4, h5, h6 {
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin-top: 0;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .font-display {
   font-family: var(--font-display) !important;
+  font-weight: 400;
 }
 
 .font-mono {
   font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
 }
 
-.font-pixel {
-  font-family: var(--font-pixel) !important;
-}
-
-/* Hero Headline: Bungee, magenta fill + cyan comic print offset shadow */
+/* Hero Headline: Bungee with comic offset shadow */
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 5.5vw, 4.2rem);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   line-height: 1.08;
   color: var(--magenta);
   text-shadow: 3px 3px 0 var(--cyan);
-  margin-bottom: 1.25rem;
+  margin-bottom: 16px;
   letter-spacing: -0.01em;
 }
 
@@ -135,70 +117,50 @@ body.light-mode .hero-headline {
   text-shadow: 3px 3px 0 var(--magenta);
 }
 
-/* Section Titles: Bungee, clamp(1.5rem, 3.5vw, 2.35rem) */
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
   color: var(--text-primary);
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
 }
 
-.section-title.title-magenta {
-  color: var(--magenta);
-  text-shadow: 2px 2px 0 var(--panel-black);
-}
-
-/* Telemetry Section Header Label */
-.telemetry-header {
+.section-kicker {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--muted-label);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+  display: block;
 }
 
-.telemetry-header .code-index,
-.code-index {
-  color: var(--telemetry-code, var(--cyan));
-  font-family: var(--font-pixel);
-  font-size: 0.7rem;
-}
-
-body.light-mode .telemetry-header .code-index,
-body.light-mode .code-index {
-  color: #007688 !important;
-}
-
-/* Body Paragraphs */
-p, .lead-tactical {
+p,
+.lead-copy {
   font-family: var(--font-body);
-  max-width: 68ch;
+  max-width: 64ch;
 }
 
-.lead-tactical {
+.lead-copy {
   font-size: 1.125rem;
   line-height: 1.65;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   font-weight: 400;
-  min-height: 4.8em;
 }
 
-.text-muted-tactical {
+.text-secondary-role {
   color: var(--text-secondary) !important;
+}
+
+.text-muted-role {
+  color: var(--text-muted) !important;
 }
 
 /* Links */
 a {
-  color: var(--cyan);
+  color: var(--accent-text);
   text-decoration: none;
-  transition: all 0.15s ease-out;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 a:hover {
@@ -207,97 +169,57 @@ a:hover {
   text-underline-offset: 4px;
 }
 
-/* Code and Preformatted Blocks */
-pre {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  background: #111114 !important;
-  color: #f4f2e8 !important;
-  border: 2px solid var(--panel-border-color, #111114);
-  padding: 1.25rem;
-  border-radius: 4px;
-  overflow-x: auto;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
-  margin-bottom: 1rem;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
-body.light-mode pre {
-  background: #111114 !important;
-  color: #f4f2e8 !important;
-  border: 2px solid #111114 !important;
-  box-shadow: 4px 4px 0 #111114;
+body.light-mode a:focus-visible,
+body.light-mode button:focus-visible,
+body.light-mode input:focus-visible,
+body.light-mode textarea:focus-visible {
+  outline-color: var(--magenta);
+}
+
+/* Code Blocks */
+pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--code-bg) !important;
+  color: var(--code-text) !important;
+  border: 2px solid var(--panel-border-color);
+  padding: 16px;
+  overflow-x: auto;
+  box-shadow: var(--hard-shadow);
+  margin-bottom: 16px;
 }
 
 pre code {
   font-family: inherit;
   font-size: inherit;
-  color: #f4f2e8 !important;
+  color: var(--code-text) !important;
   background: transparent !important;
   padding: 0 !important;
   border: none !important;
   white-space: pre;
 }
 
-body.light-mode pre code,
-body.light-mode pre code.text-light {
-  color: #f4f2e8 !important;
-  background: transparent !important;
-}
-
-/* Inline Code Snippets */
 code:not(pre code) {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 3px;
-  background: rgba(255, 46, 136, 0.12);
+  font-size: 0.875em;
+  padding: 2px 6px;
+  background: rgba(255, 46, 136, 0.14);
   color: var(--magenta);
-  border: 1px solid rgba(255, 46, 136, 0.3);
-  word-break: break-word;
+  border: 1px solid rgba(255, 46, 136, 0.35);
 }
 
 body.light-mode code:not(pre code) {
-  background: #e4e7ee;
+  background: #ffffff;
   color: #b0005a;
-  border-color: #cbd0dc;
-  font-weight: 600;
-}
-
-kbd, samp {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-}
-
-/* Core Tactical Color Utility Classes */
-.text-magenta {
-  color: var(--magenta) !important;
-}
-
-.text-cyan {
-  color: var(--cyan) !important;
-}
-
-.text-acid {
-  color: var(--acid-yellow) !important;
-}
-
-.text-paper {
-  color: var(--paper) !important;
-}
-
-.text-ink {
-  color: var(--ink) !important;
-}
-
-.bg-magenta {
-  background-color: var(--magenta) !important;
-}
-
-.bg-cyan {
-  background-color: var(--cyan) !important;
-}
-
-.bg-acid {
-  background-color: var(--acid-yellow) !important;
+  border-color: var(--panel-black);
 }
