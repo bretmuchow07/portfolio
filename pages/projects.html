@@ -1,17 +1,26 @@
 <!-- pages/projects.html -->
 <section class="py-4 py-lg-5">
   <div class="container">
-    <div class="mb-5">
-      <span class="section-kicker">Work</span>
+    <div class="mb-4">
       <h1 class="hero-headline mb-2">Projects</h1>
       <p class="lead-copy mb-0">
         Production web apps, open-source packages, and mobile tools.
       </p>
     </div>
 
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div class="retro-tabs" data-retro-tab-group="projects" role="group" aria-label="Filter projects by category">
+        <button type="button" class="retro-tab active" data-filter="all" aria-pressed="true">► All</button>
+        <button type="button" class="retro-tab" data-filter="web" aria-pressed="false">Web Apps</button>
+        <button type="button" class="retro-tab" data-filter="package" aria-pressed="false">Packages</button>
+        <button type="button" class="retro-tab" data-filter="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <span class="status-well font-mono" style="font-size: 12px;" data-tab-count="projects" data-count-noun="PROJECTS">4 PROJECTS</span>
+    </div>
+
     <div class="row g-4">
       <!-- Clipse Video Player -->
-      <div class="col-lg-6">
+      <div class="col-lg-6" data-tab-target="projects" data-category="web package">
         <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
@@ -19,7 +28,7 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">Clipse Video Player</span>
+            <span class="window-title">CLIPSE_PLAYER.EXE</span>
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 220px;">
@@ -46,16 +55,20 @@
                 View project
               </a>
               <a href="https://www.npmjs.com/package/@clipse_video-player/video-player" target="_blank" rel="noopener"
-                class="btn-tactical btn-tactical-outline btn-tactical-sm">
-                npm package
+                class="btn-bevel btn-bevel-sm">
+                npm package <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
               </a>
             </div>
+          </div>
+          <div class="window-statusbar">
+            <span>WCAG AAA &middot; UMD/ESM</span>
+            <span class="status-well">READY</span>
           </div>
         </div>
       </div>
 
       <!-- Pressroom (Poster Maker) -->
-      <div class="col-lg-6">
+      <div class="col-lg-6" data-tab-target="projects" data-category="web">
         <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
@@ -63,7 +76,7 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">Pressroom (Poster Maker)</span>
+            <span class="window-title">PRESSROOM_STUDIO.APP</span>
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 220px;">
@@ -90,16 +103,20 @@
                 View project
               </a>
               <a href="https://github.com/bretmuchow07/poster-maker" target="_blank" rel="noopener"
-                class="btn-tactical btn-tactical-outline btn-tactical-sm">
-                Source code
+                class="btn-bevel btn-bevel-sm">
+                Source code <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
               </a>
             </div>
+          </div>
+          <div class="window-statusbar">
+            <span>5 LAYOUTS &middot; SVG/PDF</span>
+            <span class="status-well">READY</span>
           </div>
         </div>
       </div>
 
       <!-- DementiaCare App -->
-      <div class="col-lg-6">
+      <div class="col-lg-6" data-tab-target="projects" data-category="mobile">
         <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
@@ -107,7 +124,7 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">DementiaCare App</span>
+            <span class="window-title">DEMENTIA_CARE.APP</span>
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 220px; padding: 24px; background: #111114;">
@@ -135,16 +152,20 @@
                 View project
               </a>
               <a href="https://github.com/bretmuchow07/dementia-care-app" target="_blank" rel="noopener"
-                class="btn-tactical btn-tactical-outline btn-tactical-sm">
-                Source code
+                class="btn-bevel btn-bevel-sm">
+                Source code <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
               </a>
             </div>
+          </div>
+          <div class="window-statusbar">
+            <span>CAREGIVER &amp; PATIENT</span>
+            <span class="status-well">READY</span>
           </div>
         </div>
       </div>
 
       <!-- Shona Wordle -->
-      <div class="col-lg-6">
+      <div class="col-lg-6" data-tab-target="projects" data-category="web">
         <div class="window-card window-card-interactive">
           <div class="window-header">
             <div class="window-action-dots">
@@ -152,7 +173,7 @@
               <span class="action-dot action-dot-min"></span>
               <span class="action-dot action-dot-max"></span>
             </div>
-            <span class="window-title">Shona Wordle</span>
+            <span class="window-title">SHONA_WORDLE.WEB</span>
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 220px; padding: 24px; background: #111114;">
@@ -180,10 +201,14 @@
                 View project
               </a>
               <a href="https://shonawordle.co.zw/" target="_blank" rel="noopener"
-                class="btn-tactical btn-tactical-outline btn-tactical-sm">
-                Play now
+                class="btn-bevel btn-bevel-sm">
+                Play now <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
               </a>
             </div>
+          </div>
+          <div class="window-statusbar">
+            <span>LOCALIZATION &middot; DAILY</span>
+            <span class="status-well">LIVE</span>
           </div>
         </div>
       </div>

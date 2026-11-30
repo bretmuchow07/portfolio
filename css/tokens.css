@@ -44,6 +44,15 @@
   --positive: #4cc38a;
   --negative: #e5484d;
 
+  /* Physical Bevels & Retro Chrome (v2.4) */
+  --bevel-surface: #1e1e26;
+  --bevel-surface-recessed: #101015;
+  --bevel-highlight: rgba(244, 242, 232, 0.24);
+  --bevel-shadow: #050507;
+  --bevel-raised: inset 2px 2px 0 var(--bevel-highlight), inset -2px -2px 0 var(--bevel-shadow);
+  --bevel-recessed: inset 2px 2px 0 var(--bevel-shadow), inset -2px -2px 0 var(--bevel-highlight);
+  --divider-rule: rgba(244, 242, 232, 0.16);
+
   /* Retro Pixel Art / Windows 95 Cursors */
   --cursor-default: url('../assets/win95-cursor.cur') 0 0, url('../assets/win95-cursor.png') 0 0, auto;
   --cursor-pointer: url('../assets/win95-pointer.cur') 10 0, url('../assets/win95-pointer.png') 10 0, pointer;
@@ -71,4 +80,13 @@ body.light-mode {
   --code-text: #f4f2e8;
   --positive: #16a34a;
   --negative: #dc2626;
+
+  /* Physical Bevels & Retro Chrome (v2.4) */
+  --bevel-surface: #eae6d7;
+  --bevel-surface-recessed: #ded9c6;
+  --bevel-highlight: #ffffff;
+  --bevel-shadow: rgba(17, 17, 20, 0.38);
+  --bevel-raised: inset 2px 2px 0 var(--bevel-highlight), inset -2px -2px 0 var(--bevel-shadow);
+  --bevel-recessed: inset 2px 2px 0 var(--bevel-shadow), inset -2px -2px 0 var(--bevel-highlight);
+  --divider-rule: rgba(17, 17, 20, 0.18);
 }
