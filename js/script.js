@@ -189,6 +189,7 @@ const PortfolioUtils = {
         }
 
         shutter.classList.add('active');
+        if (typeof RetroSFX !== 'undefined') RetroSFX.shutter();
 
         setTimeout(() => {
             callback();
@@ -486,6 +487,7 @@ function initializePageEnhancements(container, page) {
 
     HyperFramesTacticalMotion.initDecryptionOnContainer(container);
     HyperFramesTacticalMotion.initButtonSpringPhysics(container);
+    initRetroTabs(container);
 
     const inPageLinks = (container || document).querySelectorAll('a[href^="#"]');
     inPageLinks.forEach(link => {
@@ -500,6 +502,44 @@ function initializePageEnhancements(container, page) {
                 loadPage(targetPage);
                 window.location.hash = targetPage;
             }
+        });
+    });
+}
+
+function initRetroTabs(container) {
+    const root = container || document;
+    const tabGroups = root.querySelectorAll('[data-retro-tab-group]');
+    tabGroups.forEach(group => {
+        const groupId = group.getAttribute('data-retro-tab-group');
+        const tabs = group.querySelectorAll('.retro-tab[data-filter]');
+        const items = root.querySelectorAll(`[data-tab-target="${groupId}"]`);
+        const countEl = root.querySelector(`[data-tab-count="${groupId}"]`);
+
+        tabs.forEach(tab => {
+            if (tab._tabBound) return;
+            tab._tabBound = true;
+            tab.addEventListener('click', () => {
+                const filter = tab.getAttribute('data-filter');
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-pressed', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-pressed', 'true');
+
+                let visibleCount = 0;
+                items.forEach(item => {
+                    const cats = (item.getAttribute('data-category') || '').split(/\s+/);
+                    const match = filter === 'all' || cats.includes(filter);
+                    item.style.display = match ? '' : 'none';
+                    if (match) visibleCount++;
+                });
+
+                if (countEl) {
+                    const noun = countEl.getAttribute('data-count-noun') || 'ITEMS';
+                    countEl.textContent = `${visibleCount} ${noun}`;
+                }
+            });
         });
     });
 }
@@ -538,7 +578,6 @@ function loadTestimonials() {
         <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
-                    <span class="section-kicker">Testimonials</span>
                     <h2 class="section-title mb-0">From collaborators</h2>
                 </div>
                 <a href="mailto:bmuchow07@gmail.com?subject=Testimonial%20for%20Bret%20Muchoni"
@@ -581,7 +620,147 @@ function updateThemeButtonUI(dark) {
     btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
+/**
+ * RetroSFX — Lightweight Web Audio API tactile micro-sounds (opt-in)
+ */
+const RetroSFX = {
+    ctx: null,
+    enabled: (() => {
+        try {
+            return !reducedMotion && localStorage.getItem('portfolio_sfx') === 'true';
+        } catch (e) {
+            return false;
+        }
+    })(),
+
+    getContext: function () {
+        if (!this.ctx && typeof window !== 'undefined') {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+    },
+
+    click: function () {
+        if (!this.enabled) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.018);
+
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.022);
+    },
+
+    toggle: function (isOn = true) {
+        if (!this.enabled) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(isOn ? 520 : 720, now);
+        osc.frequency.exponentialRampToValueAtTime(isOn ? 780 : 420, now + 0.028);
+
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.034);
+    },
+
+    shutter: function () {
+        if (!this.enabled) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.06);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+    },
+
+    updateUI: function () {
+        const btn = document.getElementById('sfx-toggle');
+        if (!btn) return;
+        const icon = btn.querySelector('#sfx-icon');
+        const text = btn.querySelector('#sfx-text');
+        btn.setAttribute('aria-pressed', this.enabled ? 'true' : 'false');
+        btn.setAttribute('aria-label', this.enabled ? 'Disable sound effects' : 'Enable sound effects');
+        btn.classList.toggle('active', this.enabled);
+        if (icon) icon.className = this.enabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+        if (text) text.textContent = this.enabled ? 'SFX: ON' : 'SFX: OFF';
+    },
+
+    attachToggle: function () {
+        this.updateUI();
+        const btn = document.getElementById('sfx-toggle');
+        if (btn && !btn._sfxBound) {
+            btn._sfxBound = true;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.enabled = !this.enabled;
+                try {
+                    localStorage.setItem('portfolio_sfx', this.enabled ? 'true' : 'false');
+                } catch (err) {
+                    // Ignore storage errors
+                }
+                this.updateUI();
+                if (this.enabled) this.toggle(true);
+            });
+        }
+
+        if (!document._sfxDelegated) {
+            document._sfxDelegated = true;
+            document.addEventListener('click', (e) => {
+                if (!this.enabled) return;
+                const target = e.target.closest('.btn-tactical, .btn-bevel, .retro-tab, .hud-nav-link, .footer-social-btn');
+                if (target && target.id !== 'sfx-toggle' && target.id !== 'theme-toggle') {
+                    this.click();
+                }
+            });
+        }
+    }
+};
+
 function attachThemeToggle() {
+    RetroSFX.attachToggle();
     const btn = document.getElementById('theme-toggle');
     if (btn && !btn._themeBound) {
         btn._themeBound = true;
@@ -589,6 +768,7 @@ function attachThemeToggle() {
             e.preventDefault();
             const isDark = !document.body.classList.contains('light-mode');
             setTheme(!isDark);
+            RetroSFX.toggle(!isDark);
         });
     }
 }

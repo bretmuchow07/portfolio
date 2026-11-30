@@ -126,15 +126,6 @@ body.light-mode .hero-headline {
   letter-spacing: 0.01em;
 }
 
-.section-kicker {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--accent-text);
-  margin-bottom: 8px;
-  display: block;
-}
-
 p,
 .lead-copy {
   font-family: var(--font-body);
