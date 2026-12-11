@@ -4,18 +4,19 @@
     <div class="mb-4">
       <h1 class="hero-headline mb-2">Projects</h1>
       <p class="lead-copy mb-0">
-        Production web apps, open-source packages, and mobile tools.
+        Commercial .NET systems, open-source packages, edge web apps, and mobile builds.
       </p>
     </div>
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div class="retro-tabs" data-retro-tab-group="projects" role="group" aria-label="Filter projects by category">
         <button type="button" class="retro-tab active" data-filter="all" aria-pressed="true">► All</button>
+        <button type="button" class="retro-tab" data-filter="nda" aria-pressed="false">Commercial / NDA</button>
         <button type="button" class="retro-tab" data-filter="web" aria-pressed="false">Web Apps</button>
         <button type="button" class="retro-tab" data-filter="package" aria-pressed="false">Packages</button>
         <button type="button" class="retro-tab" data-filter="mobile" aria-pressed="false">Mobile</button>
       </div>
-      <span class="status-well font-mono" style="font-size: 12px;" data-tab-count="projects" data-count-noun="PROJECTS">4 PROJECTS</span>
+      <span class="status-well font-mono" style="font-size: 12px;" data-tab-count="projects" data-count-noun="PROJECTS">8 PROJECTS</span>
     </div>
 
     <div class="row g-4">
@@ -32,7 +33,8 @@
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 220px;">
-              <img src="assets/clipse-video-player-preview.png" alt="Clipse Video Player preview" />
+              <img src="assets/clipse-video-player-preview.png" alt="Clipse Video Player preview"
+                loading="lazy" decoding="async" />
             </div>
 
             <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
@@ -41,7 +43,7 @@
             </div>
 
             <p class="text-secondary-role small flex-grow-1 mb-3">
-              A modular, zero-dependency HTML5 video player (&lt;14 kB gzipped) with 60fps scrubbing, WCAG AAA accessibility, YouTube hotkeys, and clean SPA teardown.
+              A modular, zero-dependency HTML5 video player (&lt;14 kB gzipped) with 60fps scrubbing, WCAG AAA accessibility, keyboard hotkeys, and clean SPA teardown.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
@@ -62,7 +64,7 @@
           </div>
           <div class="window-statusbar">
             <span>WCAG AAA &middot; UMD/ESM</span>
-            <span class="status-well">READY</span>
+            <span class="status-well">PUBLISHED</span>
           </div>
         </div>
       </div>
@@ -80,7 +82,8 @@
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 220px;">
-              <img src="assets/poster-maker-preview.png" alt="Pressroom — Music Print Studio" />
+              <img src="assets/poster-maker-preview.png" alt="Pressroom — Music Print Studio"
+                loading="lazy" decoding="async" />
             </div>
 
             <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
@@ -102,15 +105,111 @@
               <a href="#project-poster-maker" class="btn-tactical btn-tactical-primary btn-tactical-sm">
                 View project
               </a>
-              <a href="https://github.com/bretmuchow07/poster-maker" target="_blank" rel="noopener"
+              <a href="https://poster-maker-iota.vercel.app/" target="_blank" rel="noopener"
                 class="btn-bevel btn-bevel-sm">
-                Source code <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+                Live demo <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
               </a>
             </div>
           </div>
           <div class="window-statusbar">
             <span>5 LAYOUTS &middot; SVG/PDF</span>
-            <span class="status-well">READY</span>
+            <span class="status-well">LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CoLT Training Platform -->
+      <div class="col-lg-6" data-tab-target="projects" data-category="nda web">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">COLT_PLATFORM.NET</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 220px; padding: 24px; background: #111114;">
+              <i class="fas fa-graduation-cap mb-2" style="font-size: 40px; color: #f4f2e8;"></i>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                .NET 10 &middot; SQL Server &middot; Cosmos DB &middot; Azure Functions
+              </span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+              <h2 class="h4 mb-0">CoLT Training Platform</h2>
+              <span class="font-mono text-muted-role" style="font-size: 12px;">Commercial</span>
+            </div>
+
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Production .NET 10 corporate training &amp; certification platform: led migration and UI overhaul, course versioning, multimedia packaging, graded certificates, and sanitized Editor.js authoring.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="sticker-badge">.NET 10</span>
+              <span class="sticker-badge">ASP.NET Core</span>
+              <span class="sticker-badge">Azure</span>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+              <a href="#project-colt-training" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View case study
+              </a>
+            </div>
+          </div>
+          <div class="window-statusbar">
+            <span>ASP.NET CORE &middot; AZURE</span>
+            <span class="status-well">NDA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise Loan Management Platform -->
+      <div class="col-lg-6" data-tab-target="projects" data-category="nda web">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">LOAN_ENGINE.NET</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 220px; padding: 24px; background: #111114;">
+              <i class="fas fa-landmark mb-2" style="font-size: 40px; color: #f4f2e8;"></i>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                .NET 10 &middot; EF Core &middot; SQL Server &middot; Integrations
+              </span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+              <h2 class="h4 mb-0">Enterprise Loan Management Platform</h2>
+              <span class="font-mono text-muted-role" style="font-size: 12px;">Commercial</span>
+            </div>
+
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Production .NET 10 lending system featuring variable-rate calculations, workflow template versioning, durable credit integrations, and regulatory reporting under NDA.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="sticker-badge">.NET 10</span>
+              <span class="sticker-badge">EF Core</span>
+              <span class="sticker-badge">SQL Server</span>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+              <a href="#project-enterprise-lms" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View case study
+              </a>
+            </div>
+          </div>
+          <div class="window-statusbar">
+            <span>.NET 10 &middot; SQL SERVER</span>
+            <span class="status-well">NDA</span>
           </div>
         </div>
       </div>
@@ -127,9 +226,12 @@
             <span class="window-title">DEMENTIA_CARE.APP</span>
           </div>
           <div class="window-body">
-            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 220px; padding: 24px; background: #111114;">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 220px; padding: 24px; background: #111114;">
               <i class="fas fa-heartbeat mb-2" style="font-size: 40px; color: #f4f2e8;"></i>
-              <span class="font-mono" style="font-size: 12px; color: #f4f2e8;">Flutter &middot; Supabase &middot; Gemini API</span>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                Flutter &middot; Supabase &middot; Gemini API &middot; TTS
+              </span>
             </div>
 
             <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
@@ -138,13 +240,13 @@
             </div>
 
             <p class="text-secondary-role small flex-grow-1 mb-3">
-              A Flutter mobile app backed by Supabase with daily mood logging, personal memory galleries, and automatic image descriptions to support people living with dementia.
+              BSc (Hons) dissertation Flutter app backed by Supabase with mood trend charts, personal memory galleries, Gemini image descriptions, and Text-to-Speech playback.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">
               <span class="sticker-badge">Flutter</span>
               <span class="sticker-badge">Supabase</span>
-              <span class="sticker-badge">Dart</span>
+              <span class="sticker-badge">Gemini API</span>
             </div>
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
@@ -158,8 +260,110 @@
             </div>
           </div>
           <div class="window-statusbar">
-            <span>CAREGIVER &amp; PATIENT</span>
-            <span class="status-well">READY</span>
+            <span>FLUTTER &middot; GEMINI &middot; TTS</span>
+            <span class="status-well">DISSERTATION</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ChromaShift -->
+      <div class="col-lg-6" data-tab-target="projects" data-category="mobile">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">CHROMASHIFT.APK</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex align-items-center justify-content-center"
+              style="height: 220px; padding: 24px; background: #111114;">
+              <img src="assets/chromashift-logo.png" alt="ChromaShift — Wallpaper Changer"
+                loading="lazy" decoding="async" style="object-fit: contain;" />
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+              <h2 class="h4 mb-0">ChromaShift</h2>
+              <span class="font-mono text-muted-role" style="font-size: 12px;">v1.0.0</span>
+            </div>
+
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              A Flutter Android wallpaper scheduler that switches home-screen backgrounds across atmospheric time-of-day periods, with a proportional 24h timeline and local Vault gallery.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="sticker-badge">Flutter</span>
+              <span class="sticker-badge">Provider</span>
+              <span class="sticker-badge">Android</span>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+              <a href="#project-chromashift" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View project
+              </a>
+              <a href="https://github.com/bretmuchow07/chromashift/releases" target="_blank" rel="noopener"
+                class="btn-bevel btn-bevel-sm">
+                Releases <i class="fas fa-external-link-alt" style="font-size: 12px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="window-statusbar">
+            <span>ANDROID &middot; TIME SCHEDULER</span>
+            <span class="status-well">v1.0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bret's Blog -->
+      <div class="col-lg-6" data-tab-target="projects" data-category="web">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">BRETS_BLOG.WEB</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 220px; padding: 24px; background: #111114;">
+              <i class="fas fa-pen-nib mb-2" style="font-size: 40px; color: #f4f2e8;"></i>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                Next.js 15 &middot; Cloudflare Workers &middot; Drizzle &middot; D1
+              </span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+              <h2 class="h4 mb-0">Bret's Blog</h2>
+              <span class="font-mono text-muted-role" style="font-size: 12px;">Full-stack</span>
+            </div>
+
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Edge-deployed Next.js 15 publishing platform on Cloudflare Workers with D1 SQLite storage, Drizzle ORM migrations, and an authenticated MDX admin editor.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="sticker-badge">Next.js 15</span>
+              <span class="sticker-badge">Cloudflare D1</span>
+              <span class="sticker-badge">Drizzle ORM</span>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+              <a href="#project-personal-blog" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View project
+              </a>
+              <a href="https://blog.bretmuchoni.dev" target="_blank" rel="noopener"
+                class="btn-bevel btn-bevel-sm">
+                Visit blog <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="window-statusbar">
+            <span>CLOUDFLARE D1 &middot; MDX</span>
+            <span class="status-well">LIVE</span>
           </div>
         </div>
       </div>
@@ -176,9 +380,12 @@
             <span class="window-title">SHONA_WORDLE.WEB</span>
           </div>
           <div class="window-body">
-            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4" style="height: 220px; padding: 24px; background: #111114;">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 220px; padding: 24px; background: #111114;">
               <i class="fas fa-language mb-2" style="font-size: 40px; color: #f4f2e8;"></i>
-              <span class="font-mono" style="font-size: 12px; color: #f4f2e8;">Shona lexicon &middot; Daily puzzle</span>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                Shona lexicon &middot; Daily puzzle
+              </span>
             </div>
 
             <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
@@ -187,7 +394,7 @@
             </div>
 
             <p class="text-secondary-role small flex-grow-1 mb-3">
-              A Shona-language adaptation of Wordle designed to encourage daily vocabulary practice with a curated dictionary, custom keyboard, and streak tracking.
+              A live Shona-language adaptation of Wordle built during a wCyber internship, featuring a curated dictionary, custom on-screen keyboard, and streak tracking.
             </p>
 
             <div class="d-flex flex-wrap gap-2 mb-4">

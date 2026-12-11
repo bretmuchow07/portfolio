@@ -9,13 +9,8 @@
           <div class="profile-tactical-frame">
             <span class="frame-corner-tag tag-top-left">Bret Muchoni</span>
             <span class="frame-corner-tag tag-bottom-right">Harare, ZW</span>
-            <img src="assets/profile.jpg" alt="Bret Muchoni" width="280" height="280" class="img-fluid" />
-          </div>
-          <div class="mt-3 d-flex justify-content-center">
-            <div class="status-pill">
-              <span class="beacon-dot"></span>
-              <span>Open to collaborate</span>
-            </div>
+            <img src="assets/profile.jpg" alt="Bret Muchoni" width="280" height="280" class="img-fluid"
+              fetchpriority="high" decoding="async" />
           </div>
         </div>
       </div>
@@ -38,17 +33,17 @@
         </div>
 
         <p class="lead-copy mb-4" id="hero-lead">
-          I enjoy building things, breaking down problems and figuring out how to make ideas work. As a software
-          developer and computer systems engineer, I work across web and mobile development, bringing together my
-          interests in technology, design and problem-solving. I'm always curious about what's possible and enjoy
-          finding better, more thoughtful ways to build.
+          I'm a software developer and computer systems engineer building full-stack web applications, mobile apps, and
+          UI/UX interfaces. My work spans C# / .NET 10, ASP.NET Core, React / Next.js, Flutter, SQL, and interface design
+          in Figma, Framer, and Canva—from commercial enterprise platforms to lightweight open-source libraries and
+          local-first web utilities.
         </p>
 
         <div class="hero-actions d-flex flex-wrap gap-3">
           <a href="#contact" class="btn-tactical btn-tactical-primary">
             Get in touch
           </a>
-          <a href="assets/bret-muchoni.pdf" target="_blank" class="btn-tactical btn-tactical-outline">
+          <a href="assets/bret-muchoni.pdf" target="_blank" rel="noopener" class="btn-tactical btn-tactical-outline">
             Download CV (PDF)
           </a>
         </div>
@@ -75,52 +70,75 @@
       </div>
       <div class="window-body">
         <div class="row g-3">
-          <div class="col-lg-4">
+          <div class="col-md-6">
+            <div class="tactical-subpanel h-100 d-flex flex-column">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="icon-box"><i class="fas fa-server"></i></span>
+                <h3 class="h5 mb-0">Backend &amp; enterprise systems</h3>
+              </div>
+              <p class="text-secondary-role small flex-grow-1 mb-3">
+                Layered .NET 10 and ASP.NET Core services, relational schemas, Identity auth, background functions,
+                and resilient third-party integrations.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <span class="sticker-badge">C# / .NET 10</span>
+                <span class="sticker-badge">SQL Server</span>
+                <span class="sticker-badge">Azure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
             <div class="tactical-subpanel h-100 d-flex flex-column">
               <div class="d-flex align-items-center gap-2 mb-2">
                 <span class="icon-box"><i class="fas fa-layer-group"></i></span>
-                <h3 class="h5 mb-0">Frontend architecture</h3>
+                <h3 class="h5 mb-0">Web &amp; mobile apps</h3>
               </div>
               <p class="text-secondary-role small flex-grow-1 mb-3">
-                Responsive web interfaces and cross-platform mobile apps with clear state management, modular components, and accessible interactions.
+                Interactive React and Next.js web applications, edge-deployed platforms, and cross-platform Flutter
+                mobile apps with clean state management.
               </p>
               <div class="d-flex flex-wrap gap-2 mt-auto">
-                <span class="sticker-badge">React</span>
+                <span class="sticker-badge">React / Next.js</span>
                 <span class="sticker-badge">Flutter</span>
                 <span class="sticker-badge">TypeScript</span>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4">
+          <div class="col-md-6">
             <div class="tactical-subpanel h-100 d-flex flex-column">
               <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="icon-box"><i class="fas fa-server"></i></span>
-                <h3 class="h5 mb-0">Backend &amp; data</h3>
+                <span class="icon-box"><i class="fas fa-palette"></i></span>
+                <h3 class="h5 mb-0">UI/UX &amp; visual design</h3>
               </div>
               <p class="text-secondary-role small flex-grow-1 mb-3">
-                REST APIs, relational schemas, authentication, and background jobs built with ASP.NET Core, Node.js, PostgreSQL, and Supabase.
+                Interface design, interactive prototypes, design systems, and visual assets—bridging wireframes and
+                production code across Figma, Framer, Canva, Photoshop, and Affinity.
               </p>
               <div class="d-flex flex-wrap gap-2 mt-auto">
-                <span class="sticker-badge">C# .NET</span>
-                <span class="sticker-badge">Supabase</span>
-                <span class="sticker-badge">PostgreSQL</span>
+                <span class="sticker-badge">Figma</span>
+                <span class="sticker-badge">Framer</span>
+                <span class="sticker-badge">Canva</span>
+                <span class="sticker-badge">Photoshop</span>
+                <span class="sticker-badge">Affinity</span>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-4">
+          <div class="col-md-6">
             <div class="tactical-subpanel h-100 d-flex flex-column">
               <div class="d-flex align-items-center gap-2 mb-2">
                 <span class="icon-box"><i class="fas fa-terminal"></i></span>
-                <h3 class="h5 mb-0">Systems &amp; quality</h3>
+                <h3 class="h5 mb-0">Libraries &amp; delivery</h3>
               </div>
               <p class="text-secondary-role small flex-grow-1 mb-3">
-                Translating complex requirements into clear interfaces, backed by performance profiling, automated testing, and containerized deployments.
+                Zero-dependency browser packages, WCAG AAA accessibility, input sanitization, automated test coverage,
+                and edge or containerized deployments.
               </p>
               <div class="d-flex flex-wrap gap-2 mt-auto">
                 <span class="sticker-badge">Testing</span>
-                <span class="sticker-badge">Performance</span>
+                <span class="sticker-badge">Cloudflare D1</span>
                 <span class="sticker-badge">Docker</span>
               </div>
             </div>
@@ -139,7 +157,7 @@
         <h2 class="section-title mb-0">Featured projects</h2>
       </div>
       <a href="#projects" class="btn-tactical btn-tactical-outline btn-tactical-sm">
-        View all projects
+        View all 8 projects
       </a>
     </div>
 
@@ -156,14 +174,16 @@
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 200px;">
-              <img src="assets/clipse-video-player-preview.png" alt="Clipse Video Player interface" />
+              <img src="assets/clipse-video-player-preview.png" alt="Clipse Video Player interface"
+                loading="lazy" decoding="async" />
             </div>
             <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
               <h3 class="h5 mb-0">Clipse Video Player</h3>
               <span class="retro-starburst"><i class="fas fa-asterisk"></i> v1.1.0</span>
             </div>
             <p class="text-secondary-role small flex-grow-1 mb-3">
-              Modular HTML5 video player (&lt;14 kB) with 60fps scrubbing, keyboard shortcuts, WCAG AAA accessibility, and clean SPA teardown.
+              Modular HTML5 video player (&lt;14 kB) with 60fps scrubbing, keyboard shortcuts, WCAG AAA accessibility,
+              and clean SPA teardown.
             </p>
             <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
               <div class="d-flex flex-wrap gap-2">
@@ -190,14 +210,16 @@
           </div>
           <div class="window-body">
             <div class="preview-frame mb-3" style="height: 200px;">
-              <img src="assets/poster-maker-preview.png" alt="Pressroom — Music Print Studio" />
+              <img src="assets/poster-maker-preview.png" alt="Pressroom — Music Print Studio"
+                loading="lazy" decoding="async" />
             </div>
             <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
               <h3 class="h5 mb-0">Pressroom (Poster Maker)</h3>
               <span class="retro-starburst"><i class="fas fa-asterisk"></i> v2.0</span>
             </div>
             <p class="text-secondary-role small flex-grow-1 mb-3">
-              Privacy-first web studio for turning albums into print-ready posters with 5 layout styles, palette extraction, and 300 DPI export.
+              Privacy-first web studio for turning albums into print-ready posters with 5 layout styles, palette
+              extraction, and 300 DPI export.
             </p>
             <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
               <div class="d-flex flex-wrap gap-2">
@@ -211,12 +233,94 @@
           </div>
         </div>
       </div>
+
+      <div class="col-lg-6">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">COLT_PLATFORM.NET</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 200px; padding: 24px; background: #111114;">
+              <i class="fas fa-graduation-cap mb-2" style="font-size: 38px; color: #f4f2e8;"></i>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                .NET 10 &middot; SQL Server &middot; Cosmos DB &middot; Azure Functions
+              </span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+              <h3 class="h5 mb-0">CoLT Training Platform</h3>
+              <span class="retro-starburst"><i class="fas fa-lock"></i> NDA</span>
+            </div>
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Commercial .NET 10 learning &amp; certification platform: course versioning, multimedia packaging,
+              graded certificates, and sanitized Editor.js authoring.
+            </p>
+            <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="sticker-badge">.NET 10</span>
+                <span class="sticker-badge">Azure</span>
+              </div>
+              <a href="#project-colt-training" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View case study
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="window-card window-card-interactive">
+          <div class="window-header">
+            <div class="window-action-dots">
+              <span class="action-dot action-dot-close"></span>
+              <span class="action-dot action-dot-min"></span>
+              <span class="action-dot action-dot-max"></span>
+            </div>
+            <span class="window-title">LOAN_ENGINE.NET</span>
+          </div>
+          <div class="window-body">
+            <div class="preview-frame mb-3 d-flex flex-column align-items-center justify-content-center p-4"
+              style="height: 200px; padding: 24px; background: #111114;">
+              <i class="fas fa-landmark mb-2" style="font-size: 38px; color: #f4f2e8;"></i>
+              <span class="font-mono text-center" style="font-size: 12px; color: #f4f2e8;">
+                .NET 10 &middot; EF Core &middot; SQL Server &middot; Integrations
+              </span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+              <h3 class="h5 mb-0">Enterprise Loan Platform</h3>
+              <span class="retro-starburst"><i class="fas fa-lock"></i> NDA</span>
+            </div>
+            <p class="text-secondary-role small flex-grow-1 mb-3">
+              Production .NET 10 lending system featuring variable-rate calculations, versioned workflows, resilient
+              credit integrations, and compliance reporting.
+            </p>
+            <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+              <div class="d-flex flex-wrap gap-2">
+                <span class="sticker-badge">.NET 10</span>
+                <span class="sticker-badge">SQL Server</span>
+              </div>
+              <a href="#project-enterprise-lms" class="btn-tactical btn-tactical-primary btn-tactical-sm">
+                View case study
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="tactical-subpanel mt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div class="font-mono small">
         <span class="text-muted-role">MORE SHIPPED WORK:</span>
-        <a href="#project-dementia-care" class="retro-link ms-2">DementiaCare App</a>
+        <a href="#project-chromashift" class="retro-link ms-2">ChromaShift</a>
+        <span class="text-muted-role mx-2">&middot;</span>
+        <a href="#project-dementia-care" class="retro-link">DementiaCare App</a>
+        <span class="text-muted-role mx-2">&middot;</span>
+        <a href="#project-personal-blog" class="retro-link">Bret's Blog</a>
         <span class="text-muted-role mx-2">&middot;</span>
         <a href="#project-shona-wordle" class="retro-link">Shona Wordle</a>
       </div>
@@ -227,28 +331,30 @@
   </div>
 </section>
 
-<!-- Collaboration & Testimonials -->
+<!-- Collaboration & Hiring CTA -->
 <section class="py-5" id="testimonials-section">
   <div id="testimonials-wrapper">
     <div class="container">
       <div class="tactical-collab-panel">
         <div class="row align-items-center g-4">
-          <div class="col-lg-8">
+          <div class="col-lg-7">
             <div class="status-pill mb-3">
-              <span class="beacon-dot"></span>
-              <span>Open for collaboration &amp; side builds</span>
+              <span>Full-stack &middot; Backend &middot; Mobile &middot; UI/UX</span>
             </div>
-            <h2 class="section-title mb-3">Worked together?</h2>
+            <h2 class="section-title mb-3">Want to talk work or projects?</h2>
             <p class="text-secondary-role mb-0" style="font-size: 16px;">
-              If we have collaborated on a project, sprint, or hackathon, feel free to share a short note or recommendation.
+              Reach out directly for engineering roles, technical walkthroughs of my public or NDA work, or product
+              builds—or grab a copy of my CV.
             </p>
           </div>
 
-          <div class="col-lg-4">
+          <div class="col-lg-5">
             <div class="d-flex flex-wrap justify-content-lg-end gap-3">
-              <a href="mailto:bmuchow07@gmail.com?subject=Recommendation%20for%20Bret%20Muchoni&body=Hey%20Bret%2C%0A%0AHere%20is%20my%20recommendation%20%2F%20feedback%3A%0A%0A"
-                class="btn-tactical btn-tactical-primary">
-                Leave feedback
+              <a href="#contact" class="btn-tactical btn-tactical-primary">
+                Get in touch
+              </a>
+              <a href="assets/bret-muchoni.pdf" target="_blank" rel="noopener" class="btn-tactical btn-tactical-outline">
+                Download CV (PDF)
               </a>
               <a href="https://www.linkedin.com/in/bret-muchoni-a16b40222/" target="_blank" rel="noopener"
                 class="btn-tactical btn-tactical-outline">

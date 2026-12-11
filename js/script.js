@@ -239,6 +239,38 @@ const PortfolioUtils = {
     }
 };
 
+const pageCache = {};
+
+function fetchHtmlCached(url) {
+    if (pageCache[url]) {
+        return Promise.resolve(pageCache[url]);
+    }
+    return fetch(url)
+        .then(res => {
+            if (!res.ok) throw new Error('Page not found');
+            return res.text();
+        })
+        .then(html => {
+            pageCache[url] = html;
+            return html;
+        });
+}
+
+function updateDocumentTitle(page, projectTitle) {
+    const baseTitle = 'Bret Muchoni';
+    const titles = {
+        home: `${baseTitle} — Software Developer`,
+        projects: `Projects — ${baseTitle}`,
+        about: `About — ${baseTitle}`,
+        contact: `Contact — ${baseTitle}`
+    };
+    if (projectTitle) {
+        document.title = `${projectTitle} — ${baseTitle}`;
+        return;
+    }
+    document.title = titles[page] || titles.home;
+}
+
 function loadPage(page) {
     const target = document.getElementById('app-content');
     if (!target) return;
@@ -251,19 +283,17 @@ function loadPage(page) {
 
     PortfolioUtils.transitionToPage(() => {
         PortfolioUtils.showLoading(target);
-        fetch(`pages/${page}.html`)
-            .then(res => {
-                if (!res.ok) throw new Error('Page not found');
-                return res.text();
-            })
+        fetchHtmlCached(`pages/${page}.html`)
             .then(html => {
                 target.innerHTML = html;
                 initializePageEnhancements(target, page);
                 updateActiveNavLink(page);
+                updateDocumentTitle(page);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             })
             .catch(() => {
                 PortfolioUtils.showError(target, 'Page not found');
+                updateDocumentTitle('home');
             });
     });
 }
@@ -271,6 +301,7 @@ function loadPage(page) {
 function loadProjectPage(projectId, target) {
     if (typeof projectsData === 'undefined' || !projectsData[projectId]) {
         PortfolioUtils.showError(target, 'Project not found');
+        updateDocumentTitle('projects');
         return;
     }
 
@@ -279,12 +310,12 @@ function loadProjectPage(projectId, target) {
     PortfolioUtils.transitionToPage(() => {
         PortfolioUtils.showLoading(target);
 
-        fetch('pages/project-template.html')
-            .then(res => res.text())
+        fetchHtmlCached('pages/project-template.html')
             .then(html => {
                 target.innerHTML = html;
                 populateProjectTemplate(target, data);
                 initializePageEnhancements(target, projectId);
+                updateDocumentTitle(projectId, data.title);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             })
             .catch(err => {
@@ -311,8 +342,9 @@ function populateProjectTemplate(container, data) {
     }
 
     const linksContainer = container.querySelector('#project-links');
-    if (linksContainer && data.links) {
-        data.links.forEach((link, idx) => {
+    if (linksContainer) {
+        const validLinks = (data.links || []).filter(link => link && link.url && link.url !== '#');
+        validLinks.forEach((link, idx) => {
             const a = document.createElement('a');
             a.href = link.url;
             a.className = `btn-tactical btn-tactical-sm ${link.class || (idx === 0 ? 'btn-tactical-primary' : 'btn-tactical-outline')}`;
@@ -323,19 +355,47 @@ function populateProjectTemplate(container, data) {
             a.innerHTML = `<i class="${link.icon}"></i> ${link.text}`;
             linksContainer.appendChild(a);
         });
+        if (data.statusNote) {
+            const pill = document.createElement('span');
+            pill.className = 'status-pill';
+            pill.innerHTML = `<i class="fas fa-lock"></i><span>${data.statusNote}</span>`;
+            linksContainer.appendChild(pill);
+        }
     }
 
     const heroContainer = container.querySelector('#project-hero-container');
     if (heroContainer) {
-        if (data.heroImage) {
-            heroContainer.innerHTML = `<img src="${data.heroImage}" alt="${data.title}" class="img-fluid w-100 h-100" style="object-fit: cover;">`;
-        } else if (data.heroIcon) {
+        const renderHeroIcon = () => {
+            if (!data.heroIcon) return;
             heroContainer.innerHTML = `
                 <div class="text-center p-5" style="background: #111114; width: 100%;">
                     <i class="${data.heroIcon.icon} mb-3" style="font-size: 40px; color: #f4f2e8;"></i>
                     <div class="font-mono" style="font-size: 13px; color: #f4f2e8;">${data.heroIcon.text || data.title}</div>
                 </div>
             `;
+        };
+
+        if (data.heroImage) {
+            const img = document.createElement('img');
+            img.src = data.heroImage;
+            img.alt = data.title;
+            img.className = 'img-fluid w-100 h-100';
+            if (data.heroImageFit === 'contain') {
+                img.style.objectFit = 'contain';
+                img.style.padding = '24px';
+                heroContainer.style.background = '#111114';
+            } else {
+                img.style.objectFit = 'cover';
+            }
+            img.loading = 'eager';
+            img.decoding = 'async';
+            if (data.heroIcon) {
+                img.addEventListener('error', renderHeroIcon, { once: true });
+            }
+            heroContainer.innerHTML = '';
+            heroContainer.appendChild(img);
+        } else if (data.heroIcon) {
+            renderHeroIcon();
         }
     }
 
